@@ -5,7 +5,7 @@ description: Use ONLY when the user explicitly invokes /code-standards or asks t
 
 # Code Standards
 
-Personal, self-improving engineering playbook. Canonical git repo: `D:\Project\code-standards` (NTFS-junctioned into both `~/.gemini/skills/code-standards` and `~/.claude/skills/code-standards` — editing here updates Gemini and Claude simultaneously).
+Personal, self-improving engineering playbook. Canonical git repo: `D:\Project\code-standards` (registered in `~/.gemini/config/skills.json` for Antigravity/Gemini and NTFS-junctioned at `~/.claude/skills/code-standards` for Claude — editing here updates both simultaneously).
 
 **Violating the letter of these standards is violating their spirit.** Even when asked to "move fast", keep the baseline scaffold and gates intact — speed comes from small clean slices, not skipping foundations.
 

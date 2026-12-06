@@ -1,6 +1,6 @@
 # Self-Improvement Protocol
 
-`code-standards` is a living skill. Its canonical repository is `D:\Project\code-standards` (junctioned into `~/.gemini/skills/code-standards` and `~/.claude/skills/code-standards`). Git history in that repo is the audit trail — **never** create a `CHANGELOG.md` or append-only learning log inside the skill.
+`code-standards` is a living skill. Its canonical repository is `D:\Project\code-standards` (registered via `~/.gemini/config/skills.json` for Antigravity/Gemini and junctioned at `~/.claude/skills/code-standards` for Claude). Git history in that repo is the audit trail — **never** create a `CHANGELOG.md` or append-only learning log inside the skill.
 
 ## 1. Triggers (When to Run a Self-Improvement Pass)
 
