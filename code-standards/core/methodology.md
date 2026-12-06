@@ -44,7 +44,7 @@ Every code change follows three phases in order:
 - Do one unit by hand, then make the tool match that unit.
 
 ### Architecture & SOLID
-- **Small files, SOLID**: Keep modules single-responsibility and readable (**~300–350 line soft ceiling**). Split before a file accumulates mixed concerns (transport, state/routing, domain math, prompts, IO).
+- **Small files, small flat functions & SOLID**: Keep modules single-responsibility (**~300–350 line soft ceiling**) and functions short and shallow (**~30–40 line soft ceiling, <= 2–3 levels of indentation**). Prefer guard clauses, early returns, dispatch maps, and named helpers over deeply nested `if`/`for`/`try` pyramids. Split before a file accumulates mixed concerns (transport, state/routing, domain math, prompts, IO).
 - **Model the domain**: Structure domain types so illegal states are impossible. Maintain `docs/GLOSSARY.md` for domain terms and use those exact names in code. If code is already clear and local, leave it.
 - **Boundary discipline**: Validate outside data once where it enters; inside, trust it. Keep business logic in pure functions.
 - **Type system discipline**: Make illegal values impossible to write. Do not silence the type checker (`# type: ignore` or `# noqa` require a specific code and inline reason).

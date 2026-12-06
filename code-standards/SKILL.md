@@ -20,7 +20,7 @@ Personal, self-improving engineering playbook. Canonical git repo: `D:\Project\c
 ## 2. Universal Non-Negotiables
 
 1. **Working method (`core/methodology.md`)**: Every change follows **First Make it Work → Then Make it Right → Practice** (absorbed `ub-mode` principles).
-2. **Small files & SOLID**: Keep modules focused and under a **~300–350 line soft ceiling**. Split transport, state/routing, business math, and prompts before a file grows large.
+2. **Small files, small flat functions & SOLID**: Keep modules focused under a **~300–350 line soft ceiling** and functions small and flat (**~30–40 line soft ceiling, max 2–3 nesting levels** — use guard clauses / early returns and extract helpers rather than nesting loops/conditionals). Split transport, state/routing, business math, and prompts before a file grows large.
 3. **Architecture boundaries**: Put pure domain logic in pure functions and frozen/simple domain types. Keep frameworks, HTTP, and schema validators (e.g., Pydantic, FastAPI) strictly at I/O boundaries — parse once at entry.
 4. **Quality gates (`core/quality-tools.md`)**: `just check` passes before every commit. Run `crapper` (CRAP < 10 / CC <= 9), `dryer` (duplication < 0.8), and `mutator` during *Make it Right*.
 5. **Repo spine (`core/repo-conventions.md`)**: `AGENTS.md` is the single source of project rules (`CLAUDE.md` contains only `@AGENTS.md`). `justfile` owns all commands; GitHub Actions runs `just check` (no pre-commit hooks). Conventional Commits with Why/What/Proof body and **zero** `Co-Authored-By` or AI attribution lines.
