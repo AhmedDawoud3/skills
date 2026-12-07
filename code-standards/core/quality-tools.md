@@ -51,5 +51,5 @@ quality:
 ## When to Run What
 
 - **Before every commit (mandatory):** `just check` (`lint` + `typecheck` + `test`).
-- **During *Make it Right* on every non-trivial change (mandatory):** `crapper` + `dryer`; run `mutator` on new or modified pure domain/math logic.
+- **During *Make it Right* on every non-trivial change (mandatory):** `crapper` + `dryer` (add `.metrics/` to `.gitignore` at bootstrap); run `mutator` on new or modified pure domain/math logic.
 - **CI (GitHub Actions):** Runs `just install` and `just check`. Do NOT install local git pre-commit hooks — CI is the hard gate.

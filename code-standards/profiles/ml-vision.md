@@ -35,3 +35,9 @@ src/<pkg>/
 - Seed Python `random`, NumPy, and PyTorch deterministically from config; log exact seed, git commit hash, and resolved config alongside every run.
 - **Never commit** weights (`*.pt`, `*.pth`, `*.ckpt`, `*.onnx`, `*.safetensors`), datasets, raw images, or run logs (`runs/`, `outputs/`, `wandb/`, `data/`). Add them to `.gitignore` at bootstrap.
 - Keep exploratory notebooks (if any) out of `src/`; promote reusable code into tested modules under `src/<pkg>/`.
+
+## 4. Environment, Local CUDA Reuse & Low-VRAM Hygiene
+
+- **Reuse existing local CUDA PyTorch**: If the host already has a CUDA PyTorch installed, avoid re-downloading multi-GB wheels by putting `torch` in `[project.optional-dependencies]` (mapped to the CPU index on Linux CI) and bootstrapping locally with `uv venv --allow-existing --python <ver> --python-preference system --system-site-packages && uv sync`, while CI runs `uv sync --extra torch`. Disable stray global pytest plugins via `addopts` (e.g., `-p no:dash -p no:asyncio`) when using `--system-site-packages`.
+- **Cross-platform OpenCV wheels**: Use environment markers (`opencv-python; sys_platform == 'win32'` and `opencv-python-headless; sys_platform != 'win32'`) when a project has local GUI/webcam demos plus headless Linux CI.
+- **Explicit GPU memory release**: On 4–8 GB GPUs, explicitly release models between sequential benchmark or evaluation runs (`del model; gc.collect(); torch.cuda.empty_cache()`).
