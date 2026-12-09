@@ -55,5 +55,5 @@ testpaths = ["tests"]
 - **Formatting**: `ruff format`, line length `100`, double quotes.
 - **Annotations**: All library/app functions fully annotated (`ANN` enabled); `uv run ty check` must pass cleanly.
 - **Suppressions**: No `# type: ignore`, and no `# noqa` without both a **specific rule code** and a **brief reason on the same line** (e.g. `# noqa: ANN401 — dynamic JSON payload`).
-- **Tests**: Behavior-focused `pytest` tests in `tests/`. Use **Hypothesis** property tests for math, parsers, serializers, geometry, and domain invariants.
+- **Tests**: Behavior-focused `pytest` tests in `tests/`. Use **Hypothesis** property tests for math, parsers, serializers, geometry, and domain invariants. Keep tests portable to Windows: read and write text with `encoding="utf-8"`, and write byte-exact fixtures with `newline="\n"` (otherwise `write_text` emits CRLF). When a suite you don't own breaks on cp1252, run it with `PYTHONUTF8=1`.
 - **No `pip`/`poetry`/`setuptools`** unless constrained by an external runtime; run everything via `uv run` through `just`.
