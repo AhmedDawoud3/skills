@@ -38,6 +38,21 @@ quality:
     dryer --threshold 0.8
 ```
 
+**`just run` is the one run command in every repo** (never `start`/`dev` as the entry point). Single-service: `run` is the command itself. Multi-service: keep per-service recipes (`api`, `web`) and compose them with `[parallel]` (`just` >= 1.42, no `honcho`/`&` hacks, works on Windows):
+
+```just
+[parallel]
+run: api web
+
+api:
+    uv run uvicorn app.main:app --reload
+
+web:
+    npm --prefix frontend run dev
+```
+
+Make bare `just` list recipes: `default:` + `@just --list`.
+
 *(Never use `cd` inside multi-language recipes — prefer tool flags like `npm --prefix frontend` so recipes work identically in `pwsh` and `sh`.)*
 
 ## Quality Gate Thresholds & Battle-Tested Windows Commands

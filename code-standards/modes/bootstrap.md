@@ -16,7 +16,7 @@ Create these files using the canonical snippets from `core/repo-conventions.md`,
    - `pyproject.toml` (`uv_build` or `package = false`, `[dependency-groups] dev`, strict `ruff`, strict `ty`, `pytest`)
    - `.python-version`
    - `.gitignore` (venv, caches, coverage/lcov, checkpoints/artifacts, `.env*`, private dirs)
-   - `justfile` (`set windows-shell := ["pwsh", "-NoLogo", "-Command"]`, `check`, `install`, `lint`, `format`, `typecheck`, `test`, `coverage`, `quality`)
+   - `justfile` (`set windows-shell := ["pwsh", "-NoLogo", "-Command"]`, `check`, `install`, `run`, `lint`, `format`, `typecheck`, `test`, `coverage`, `quality`)
 2. **Agent & project documentation** (from `core/repo-conventions.md`):
    - `AGENTS.md` — concise, tailored to this repo (stack, commands, code/domain rules, small-files/SOLID, `ub-mode` summary, commits)
    - `CLAUDE.md` — single line: `@AGENTS.md`
