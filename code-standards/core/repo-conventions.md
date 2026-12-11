@@ -27,6 +27,7 @@ Every project maintains a lightweight, living `docs/` folder:
 - **Conventional Commits**: `feat(scope): ...`, `fix(scope): ...`, `refactor(scope): ...`, `test(scope): ...`, `docs: ...`, `chore: ...`.
 - **Commit body**: Always state **why**, **what changed**, and **how it was proved** (exact commands/tests run).
 - **Zero AI attribution**: Never add `Co-Authored-By`, session links, or any AI/tool attribution trailers.
+- **Micro commits vs. a no-commit rule**: A user or repo rule that forbids commits wins over "commit often". Say so at the start, keep slices small, and at each slice end propose the ordered commit split (message + paths) and ask. Once allowed, commit by path (`git commit -m ... -- <paths>`) so unrelated staged files stay untouched.
 - **Branching**: Flexible by repo context — small ordered commits straight to `main` on solo projects; feature branches + PRs when collaborating or requested.
 - **CI is the gate**: GitHub Actions (`.github/workflows/ci.yml`) runs `just install` and `just check` on pushes to `main` and PRs. Do not add local pre-commit hooks.
 
