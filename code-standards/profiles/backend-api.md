@@ -26,3 +26,9 @@ Applies to FastAPI / HTTP service backends and cloud-deployed services. Combines
 - **Request auth**: Verify webhook signatures/secret headers on ingress; require valid auth/session cookies (and `Origin` checks on state-changing browser endpoints). Silently reject unauthorized callers without leaking internals.
 - **Cloud ops**: Before running destructive or billable cloud CLI commands (`az`, etc.), print the exact command (and expected SKU/cost for new billable resources) and get explicit owner approval. Prefer managed identity and RBAC over static keys.
 - **Safe logging**: Log request IDs, durations, status codes, and exception classes — never raw credentials, tokens, or sensitive user payloads. Quiet SDK loggers at `WARNING` by their real names: some SDKs vendor forked transports (e.g. `httpx2`, `httpcore2`) that an `httpx`/`httpcore` rule misses and that dump bodies at `DEBUG`.
+
+## 4. Performance & Concurrency Defaults
+
+- **Parallel sync I/O with `contextvars`**: When fanning out sync calls via `ThreadPoolExecutor`, call `contextvars.copy_context()` *per submitted task* (one `Context` cannot be entered concurrently by two threads) so request scopes, tracing, and timing stay isolated.
+- **Zero-FOUC under strict CSP**: Under `script-src 'self'`, apply saved theme/direction via a tiny external `<script src="/boot.js"></script>` in `<head>` rather than an inline `<script>`.
+- **Bundle splitting**: When defining Rollup `manualChunks` for lazy libraries (e.g., auth, charts, graph editors), isolate shared core deps (`react`, `react-dom`, `scheduler`, `clsx`) in their own chunk so Rollup never hoists them into a lazy chunk and forces `modulepreload`.
