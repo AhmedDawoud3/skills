@@ -34,6 +34,7 @@ Personal, self-improving engineering playbook. Canonical git repo: `D:\Project\c
 | AI & LLM Systems | `profiles/ai-llm.md` | Prompts, agents, LangGraph, structured LLM outputs, evals |
 | ML / Deep Learning & Vision | `profiles/ml-vision.md` | PyTorch, vision transformers, training/eval pipelines, experiments |
 | Backend Web / API | `profiles/backend-api.md` | FastAPI, HTTP APIs, OpenAPI schema export, cloud/secret boundaries |
+| Frontend React / TS | `profiles/frontend-react.md` | React, Vite, strict TypeScript, Tailwind v4, Base UI, shadcn, Biome |
 
 *(Create a new file under `profiles/` only when a genuinely new recurring stack emerges across projects.)*
 
