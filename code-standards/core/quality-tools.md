@@ -67,5 +67,5 @@ Make bare `just` list recipes: `default:` + `@just --list`.
 
 - **Before every commit (mandatory):** `just check` (`lint` + `typecheck` + `test`).
 - **During *Make it Right* on every non-trivial change (mandatory):** `crapper` + `dryer` (add `.metrics/` to `.gitignore` at bootstrap); run `mutator` on new or modified pure domain/math logic.
-- **C/C++ repos:** `crapper` and `dryer` print "No source files to analyze" (no C++ support), so the gate is a silent no-op. Do not count it as passed: keep functions small by review, and make `-Wall -Wextra -Werror` + unit tests the gate. With mingw clang (e.g. Windhawk's), link test binaries `-static` or they exit `0xC0000135` (missing runtime DLL).
+- **C/C++ and Lua repos:** `crapper` and `dryer` print "No source files to analyze" (no support), so the gate is a silent no-op. Do not count it as passed: keep functions small by review, and make `-Wall -Wextra -Werror` + unit tests the gate (Lua: a `luac -p -l` script for syntax, accidental globals and file/function size). With mingw clang (e.g. Windhawk's), link test binaries `-static` or they exit `0xC0000135` (missing runtime DLL).
 - **CI (GitHub Actions):** Runs `just install` and `just check`. Do NOT install local git pre-commit hooks — CI is the hard gate.
