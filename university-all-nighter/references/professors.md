@@ -46,7 +46,7 @@ Asked in papers but missing from the lecture files. Unclear facts to ask about.
 - **Another course by the same professor** shows format, style and how much is reused. Keep its topics out of the table for the current course.
 - **What the student says**, in any chat where this skill is active: save it at once with the date, and report it in one line. Do not ask first.
 - **Class chat exports.** Search for the professor's name, the course, and words for exam, quiz, marks and "not included". Take hints about exams only. Write "class chat", no names or numbers of classmates.
-- **Assignments.** Compare them with the papers. If exam questions come from them, say how many.
+- **Assignments.** Compare them with the papers. If exam questions come from them, say how many. The course folder is often incomplete, so look in Downloads and ask for later sheets before you write that a lecture has none. A sheet without its lecture means a lecture file is missing.
 - **Where each question comes from.** Map every question of an old final to its lecture and assignment. That gives the marks from before and after the midterm, and shows lectures that were taught but never sent.
 - **Source of the lectures.** Find the book or public course behind the slides. It explains unclear slides and has more exercises of the same kind.
 - **Forecast.** End with a short "Likely final" section, marked as a guess, and rewrite it when a new paper arrives.
