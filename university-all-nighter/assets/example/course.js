@@ -1,7 +1,8 @@
 /* Example course: one step per figure type. Copy the patterns, not the topics. */
 Object.assign(COURSE,{title:'Example trainer',key:'example',lang:'vhdl',min:3,
   about:'Four sample steps that show every kind of figure and question the engine has.',
-  tracks:{new:'New for the final',old:'Midterm part'}});
+  tracks:{new:'New for the final',old:'Midterm part'},
+  prof:['Three problems in 180 minutes, closed book.','One state machine in every final, drawn first and then written as code.','Repeats whole questions with the same numbers.']});
 
 /* ---- a machine the student drives: taps, a clock button, and the same signals over time ---- */
 const go=F=>F.st+'>'+(F.st==='L'?(F.card?'O':'L'):(F.shut?'L':'O')),lampOf=F=>F.st==='L'?F.card:1;
@@ -18,7 +19,7 @@ const lock={s:{st:'L',card:0,shut:0,hide:0,play:0,go:'',mv:0,known:'',h:[]},free
     wave([{n:'clk',v:F.h.map(h=>h.c)},{n:'card',v:F.h.map(h=>h.card),c:1},{n:'shut',v:F.h.map(h=>h.shut),c:2},{n:'state',v:F.h.map(h=>h.st),bus:1,c:F.h.map(h=>h.st==='L'?1:2)},{n:'lamp',v:F.h.map(h=>h.y),c:F.h.map(h=>h.st==='L'?1:2)}],{slots:8})]}};
 
 M.push({lec:'Lec 3',title:'State machines',track:'new',steps:[
- {id:'fsm1',t:'A door lock with two states',src:'Invented example',c:{locked:1,card:1,opened:2,shut:2},fig:lock,
+ {id:'fsm1',t:'A door lock with two states',src:'Invented example',asked:'Asked in 3 of 4 finals',c:{locked:1,card:1,opened:2,shut:2},fig:lock,
   lec:`A door lock with two states, locked and opened. In locked it waits for a card: card = '1' leads to opened. In opened it waits until the door is shut: shut = '1' leads back to locked. The lamp shows card while the door is locked, and is always on while it is opened. The reset state is locked. The state changes on the rising clock edge, the lamp does not wait for it.`,
   beats:[
    {ask:'The door is [locked]. Flip both switches. Which one does the lamp follow?',s:from({}),free:'card shut',o:['[card]','[shut]'],keep:1,x:'In [locked] the lamp copies [card]. The other input is not used there.',then:{known:'L'}},

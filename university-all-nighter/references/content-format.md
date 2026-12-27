@@ -5,7 +5,8 @@ A trainer is a folder of `.js` files next to the lectures. `course.js` loads fir
 ```js
 Object.assign(COURSE, {title:'FPGA final', key:'fpga-final', lang:'vhdl',   // lang: vhdl or py, for bold reserved words
   about:'One sentence about the trainer.', min:3,                            // minutes per step until the real speed is known
-  tracks:{new:'New for the final', old:'Midterm part'}});                    // the first track is the default
+  tracks:{new:'New for the final', old:'Midterm part'},                      // the first track is the default
+  prof:['Three problems in 180 minutes.']});                                 // optional, 6 lines at most, shown above the mocks
 M.push({lec:'Lec 3', title:'State machines', track:'new', steps:[ ... ]});
 ```
 
@@ -18,7 +19,7 @@ M.push({lec:'Lec 3', title:'State machines', track:'new', steps:[ ... ]});
  c:{locked:1, opened:2}, fig, beats:[ ...screens ]}
 ```
 
-`lec` is what "I'm stuck" answers from. Paste the slide's real wording, not a summary. A screen:
+`lec` is what "I'm stuck" answers from. Paste the slide's real wording, not a summary. Optional `asked:'Asked in 4 of 5 finals'` shows a small tag beside the source, 34 characters at most. A screen:
 
 | Field | Meaning |
 |---|---|

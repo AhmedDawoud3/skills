@@ -28,12 +28,11 @@ If the student says something is not in the slides, check the source, fix it, an
 
 ## 4. The exam's format
 
-Find out from past papers, the course context file, or the student: question types, marks, time, open or closed book, on paper or on a computer.
+Find out from the professor's profile (`references/professors.md`), past papers, or the student: question types, marks, time, open or closed book, on paper or on a computer.
 
 - Professors reuse questions. Put every assignment question in the drills word for word. If papers repeat a bank of questions, make that bank the centre of Practice and the mocks.
-- Papers by the same professor for another course show the format too.
 - Every mock copies that format and time. Make one per main area, one for the professor's favourite question type, and one from real past questions that are in scope.
-- List what the papers never ask, and do not ask it either.
+- List the question types the papers never use, and do not use them either. The topics are still taught.
 
 ## 5. Finals
 

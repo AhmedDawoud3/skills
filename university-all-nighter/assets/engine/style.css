@@ -30,6 +30,8 @@ a{color:inherit;text-underline-offset:3px}
 /* one screen: where, one sentence, one field, one bar */
 .step{display:grid;grid-template-rows:auto auto 1fr auto;min-height:min(720px,calc(100vh - 52px))}
 .where{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin:8px 0 2px;min-height:44px;font-size:16px;color:var(--soft)}
+.asked{background:var(--tint);border-radius:6px;padding:2px 9px;font-weight:700;color:var(--ink)}
+.prof{max-width:75ch;margin:0 0 26px}.prof ul{margin:0;padding-left:20px}.prof li{margin:4px 0}
 .tag{border:1.5px solid var(--ink);color:var(--ink);border-radius:6px;padding:1px 9px;font-weight:700;min-height:0}
 .where .end{margin-left:auto;display:flex;gap:14px}
 .where .link{color:var(--ink)}

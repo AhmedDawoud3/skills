@@ -1,4 +1,4 @@
-# Build, hand over, debrief
+# Build, hand over, learn
 
 ## 1. Build and check
 
@@ -20,7 +20,7 @@ python -I scripts/visual_check.py "<built.html>" "<temp shots folder>"   # five 
 
 Publish only after both checks pass, never at the same time.
 
-Tell the student, in a few lines: the link, what each track covers, slide errors and code that does not compile, anything left out or uncertain. If one thing would help most (a past paper), ask for it.
+Tell the student, in a few lines: the link, what each track covers, slide errors and code that does not compile, anything left out or uncertain. If the trainer has exam tags or the box about the professor, add that a shared copy shows them. If one thing would help most (a past paper), ask for it.
 
 ## 3. Hook pictures
 
@@ -39,10 +39,3 @@ Read the saved progress of finished trainers before building the next one (artif
 | `mock` | Scores in `hist` |
 
 Unused tabs, steps skipped in seconds, and questions asked again and again each deserve a change here.
-
-## 5. Debrief
-
-After an exam, offer it once: "Two minutes on the exam?" Ask what came up, what the trainer had, what it missed, and what wasted time. Then:
-
-- Facts about the professor and the paper go in the course's `COURSE_CONTEXT.md`, for the next exam by the same person.
-- What applies to every course goes into this skill (see Self-improvement in `SKILL.md`).

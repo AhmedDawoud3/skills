@@ -155,7 +155,7 @@ function orderDrill(b,done){const cl='pl'+(b.text?' txtl':''),bank=shuffle(b.ord
   go('Check',check,false)}
 
 /* ---------- Learn ---------- */
-const tagBtn=s=>`<button class="tag" id="map">${TRACKS[s.track]}</button><span>${s.src||s.mod.lec+', '+s.mod.title}</span>`;
+const tagBtn=s=>`<button class="tag" id="map">${TRACKS[s.track]}</button><span>${s.src||s.mod.lec+', '+s.mod.title}</span>${s.asked?`<span class="asked">${esc(s.asked)}</span>`:''}`;
 function learn(){
   const s=byId[S.cur?.id];if(!s||S.cur.map)return map();
   const i=Math.min(S.cur.i||0,s.beats.length-1);let miss=S.cur.miss||0;
@@ -232,7 +232,7 @@ let mSel=null,mTick=null,mT=null;
 const mst=id=>S.mock[id]||(S.mock[id]={phase:'brief',ans:{},ticks:{},hist:[]}),total=e=>e.qs.reduce((n,q)=>n+q.marks,0),qsc=(q,i,st)=>f3(q.rub.reduce((n,r,j)=>n+(st.ticks[i+'-'+j]?r[1]:0),0)),msc=(e,st)=>+f3(e.qs.reduce((n,q,i)=>n+ +qsc(q,i,st),0));
 function mock(){
   clearInterval(mTick);X=null;const e=MOCK.find(x=>x.id===mSel);
-  if(!e){$('#v').innerHTML=`<div class="wrap page"><h1>Mock exam</h1><p class="small">${MOCK.length?'Real time, real marks. Answer on paper or here, then mark yourself against the rubric.':'No mock exam in this trainer yet.'}</p><div class="two">${MOCK.map(x=>{const st=mst(x.id),h=st.hist.map(z=>z.s);return`<section class="track"><h2>${x.title}</h2><div class="small">${x.qs.length} questions, ${total(x)} marks, ${x.mins} min${x.track?', '+TRACKS[x.track].toLowerCase():''}${h.length?'. Your scores: '+h.join(', '):''}</div><p>${x.desc||''}</p><button class="go" data-x="${x.id}">${st.phase==='sit'?'Continue':st.phase==='mark'?'Finish marking':h.length?'Take it again':'Open'}</button></section>`}).join('')}</div></div>`;
+  if(!e){$('#v').innerHTML=`<div class="wrap page"><h1>Mock exam</h1><p class="small">${MOCK.length?'Real time, real marks. Answer on paper or here, then mark yourself against the rubric.':'No mock exam in this trainer yet.'}</p>${COURSE.prof?`<section class="prof"><h2>What this professor does</h2><ul>${COURSE.prof.map(l=>`<li>${l}</li>`).join('')}</ul></section>`:''}<div class="two">${MOCK.map(x=>{const st=mst(x.id),h=st.hist.map(z=>z.s);return`<section class="track"><h2>${x.title}</h2><div class="small">${x.qs.length} questions, ${total(x)} marks, ${x.mins} min${x.track?', '+TRACKS[x.track].toLowerCase():''}${h.length?'. Your scores: '+h.join(', '):''}</div><p>${x.desc||''}</p><button class="go" data-x="${x.id}">${st.phase==='sit'?'Continue':st.phase==='mark'?'Finish marking':h.length?'Take it again':'Open'}</button></section>`}).join('')}</div></div>`;
     $$('[data-x]').forEach(b=>b.onclick=()=>{mSel=b.dataset.x;const st=mst(mSel);if(st.phase==='done'){st.phase='brief';st.ans={};st.ticks={}}mock();scrollTo(0,0)});return}
   const st=mst(e.id),head=(q,i)=>`<h3>Question ${i+1} <span>${q.type?q.type+', ':''}${q.marks} marks</span></h3>`;let h='';
   if(st.phase==='brief')h=`<h1>${e.title}</h1><p>${e.desc||''}</p><p>${e.qs.length} questions, ${total(e)} marks, ${e.mins} minutes. Get paper and a pen, and close your notes.</p><div class="row"><button class="go" id="mgo" style="margin:0">Start the timer</button><button class="link" id="mgo0">Without a timer</button><button class="link" id="mback">All mocks</button></div>`;
