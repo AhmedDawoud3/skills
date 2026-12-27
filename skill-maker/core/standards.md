@@ -64,7 +64,7 @@ Describe the action. If the exact tool matters, name both:
 | Use another skill | `Skill` | Read that skill's `SKILL.md` and follow it |
 
 - Refer to other skills by name. Refer to a skill's own files by path relative to its `SKILL.md`.
-- Commands are PowerShell 7 unless the skill says otherwise.
+- Commands are PowerShell 7 unless the skill says otherwise. Use only programs that are on the user's own path: `rg`, for example, exists inside Claude Code's Bash but not in PowerShell.
 - Do not rely on hooks, plugins or MCP servers that only one tool has.
 
 ## 6. Side effects

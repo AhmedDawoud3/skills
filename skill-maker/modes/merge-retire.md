@@ -6,7 +6,9 @@
 - **Use:** count past invocations. Low use alone is not a reason to retire a skill the user types by hand.
 
 ```powershell
-rg -oIN '"skill":"[\w:-]+"' "$HOME\.claude\projects" -g '*.jsonl' | Group-Object | Sort-Object Count -Descending | Select-Object Count, Name
+Get-ChildItem "$HOME\.claude\projects" -Recurse -Filter *.jsonl |
+  Select-String '"skill":"([\w:-]+)"' -AllMatches | ForEach-Object Matches |
+  Group-Object { $_.Groups[1].Value } -NoElement | Sort-Object Count -Descending
 ```
 
 This counts Claude Code only. Say so.
