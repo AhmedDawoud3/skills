@@ -61,9 +61,9 @@ Describe the action. If the exact tool matters, name both:
 | Search files | `Grep`, `Glob` | `grep_search`, `find_by_name` |
 | Start a subagent | `Agent` | `invoke_subagent` |
 | Search the web | `WebSearch` | `search_web` |
-| Use another skill | `Skill` | Read that skill's `SKILL.md` and follow it |
+| Use another skill | `Skill` | Read `D:\Project\skills\<name>\SKILL.md` and follow it |
 
-- Refer to other skills by name. Refer to a skill's own files by path relative to its `SKILL.md`.
+- Refer to other skills by name, and give Antigravity the full path. It guesses wrong on `../<name>`. Refer to a skill's own files by path relative to its `SKILL.md`.
 - Commands are PowerShell 7 unless the skill says otherwise. Use only programs that are on the user's own path: `rg`, for example, exists inside Claude Code's Bash but not in PowerShell.
 - Do not rely on hooks, plugins or MCP servers that only one tool has.
 
