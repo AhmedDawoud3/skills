@@ -39,7 +39,9 @@ Asked in papers but missing from the lecture files. Unclear facts to ask about.
 
 ## 2. Filling it
 
-- **Papers.** Read every page as a picture, scans and phone photos too. Count per paper, not per question, finals and midterms apart. A paper printed twice or saved under two names counts once. Check the date in the paper's header, file names lie.
+- **Papers.** Read every page as a picture, scans and phone photos too. Count per paper, not per question, finals and midterms apart. A paper printed twice or saved under two names counts once. File names lie and headers get copied from older papers, so compare the questions before you call two papers the same.
+- **Midterm against final.** Compare each final with the midterm of its own term, question by question. Write what came back: word for word, the same calculation with new numbers, or only the idea. This term's midterm is then the best forecast, so ask for it if it is missing.
+- **Programme.** Time and marks often belong to the student's programme, not to the professor. Note who sat each paper, and forecast the format from papers of the student's own programme.
 - **Whose paper is it?** A printed name settles it. Without one, look at the author field of the PDF and at repeated questions, and write how sure it is. A paper by someone else for the same course shows topics only, never this professor's habits.
 - **Another course by the same professor** shows format, style and how much is reused. Keep its topics out of the table for the current course.
 - **What the student says**, in any chat where this skill is active: save it at once with the date, and report it in one line. Do not ask first.
@@ -55,7 +57,7 @@ Asked in papers but missing from the lecture files. Unclear facts to ask about.
 ## 4. Using it
 
 - **Order:** inside a track, modules on often-asked topics come first, as far as they do not need a later one.
-- **Depth:** a topic in half of the papers or more ends with the exam's own question answered from memory, has at least two drills, and is in a mock. A question that came back word for word is a drill, word for word.
+- **Depth:** a topic in half of the papers or more ends with the exam's own question answered from memory, has at least two drills, and is in a mock. A question that came back word for word is a drill, word for word. If midterm questions come back, this term's midterm is drilled in the same way.
 - **Never asked, or "will not come":** still taught, in fewer steps and later.
 - **Mocks:** the profile's format, time, marks and wording.
 - **On the page:** `asked` on the steps of counted topics, and `COURSE.prof` with up to 6 lines on format and habits. Write counts from the table, not impressions.
