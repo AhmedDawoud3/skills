@@ -55,7 +55,7 @@ if ($repo -like '*skills-work') { git -C $repo push }
 
 Keep `-- $n` on both commands, because another session may have work staged for a different skill. If a push is rejected because the remote moved on, run `git pull --rebase` and push again. Types: `feat` new behaviour, `fix` correction, `refactor` same behaviour, `chore` upkeep.
 
-`D:\Project\skills` is public, and a push cannot be taken back. Tell the user which commits are waiting, and push when they say so. A git hook refuses commits that contain private words. Reword the text. Never use `--no-verify`.
+`D:\Project\skills` is public, and a push cannot be taken back. Tell the user which commits are waiting, and push when they say so. If a git hook refuses a commit because of private words, reword the text. Never use `--no-verify`.
 
 ## 5. Report
 

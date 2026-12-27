@@ -8,7 +8,7 @@
 
 ## 2. Grill
 
-Run the `grill-me` skill in full. In Antigravity, read `~/.claude/skills/grill-me/SKILL.md` and follow it, because `/grill-me` there is a different, built-in command. Look up facts yourself and ask only for decisions. Before you leave this step, the user has settled:
+Run the `grill-me` skill in full. If you cannot start it yourself, read `~/.claude/skills/grill-me/SKILL.md` and follow it. Always do that in Antigravity, where `/grill-me` is a different, built-in command. Look up facts yourself and ask only for decisions. Before you leave this step, the user has settled:
 
 - **Home:** public or work? If the skill must name people, clients, companies, internal links or private paths, it is work.
 - **Trigger:** the words they will type, and whether it may start by itself.
