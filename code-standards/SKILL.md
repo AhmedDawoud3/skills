@@ -5,7 +5,7 @@ description: Use ONLY when the user explicitly invokes /code-standards or asks t
 
 # Code Standards
 
-Personal, self-improving engineering playbook. Canonical git repo: `D:\Project\code-standards` (registered in `~/.gemini/config/skills.json` for Antigravity/Gemini and NTFS-junctioned at `~/.claude/skills/code-standards` for Claude — editing here updates both simultaneously).
+Personal, self-improving engineering playbook. Canonical copy: `D:\Project\skills\code-standards` in the shared `D:\Project\skills` git repo (registered in `~/.gemini/config/skills.json` for Antigravity/Gemini and NTFS-junctioned at `~/.claude/skills/code-standards` for Claude — editing here updates both simultaneously).
 
 **Violating the letter of these standards is violating their spirit.** Even when asked to "move fast", keep the baseline scaffold and gates intact — speed comes from small clean slices, not skipping foundations.
 
@@ -40,7 +40,7 @@ Personal, self-improving engineering playbook. Canonical git repo: `D:\Project\c
 
 ## 4. Mandatory Self-Improvement Protocol
 
-Read `core/self-improvement.md` for full rules. When `code-standards` is active, you are **explicitly authorized and required** to edit files inside `D:\Project\code-standards` and commit them there — do NOT treat edits to `D:\Project\code-standards` as "out of scope".
+Read `core/self-improvement.md` for full rules. When `code-standards` is active, you are **explicitly authorized and required** to edit files inside `D:\Project\skills\code-standards` and commit them there — do NOT treat edits to `D:\Project\skills\code-standards` as "out of scope".
 
 **Run a self-improvement check whenever:**
 - The user corrects a coding, tooling, architecture, or workflow preference.
@@ -49,8 +49,8 @@ Read `core/self-improvement.md` for full rules. When `code-standards` is active,
 
 **Routing & rewrite discipline:**
 - **Repo-specific fact** (resource groups, table names, domain IDs) → update the repo's `AGENTS.md`, **never** `code-standards`.
-- **Cross-project standard or tool gotcha** → **rewrite the relevant `.md` file in `D:\Project\code-standards` in place** (including `SKILL.md` or `core/*.md`). Compress, tighten, or replace stale text — never create an append-only `CHANGELOG.md`.
-- **Commit in `D:\Project\code-standards`** with a concise Conventional Commit message explaining why (git history is the changelog) and report a 1-line note in your final response.
+- **Cross-project standard or tool gotcha** → **rewrite the relevant `.md` file in `D:\Project\skills\code-standards` in place** (including `SKILL.md` or `core/*.md`). Compress, tighten, or replace stale text — never create an append-only `CHANGELOG.md`.
+- **Commit in `D:\Project\skills\code-standards`** with a concise Conventional Commit message explaining why (git history is the changelog) and report a 1-line note in your final response.
 - **Pause and ask first ONLY** before deleting an established core principle or reversing a hard rule.
 
 ## 5. Red Flags — Stop and Correct
@@ -58,8 +58,8 @@ Read `core/self-improvement.md` for full rules. When `code-standards` is active,
 | Rationalization | Reality |
 |---|---|
 | "The user wants to move fast, skip `AGENTS.md`/`justfile`/`ty`/CI" | Bootstrap takes 2 minutes and prevents hours of drift. Keep the core scaffold. |
-| "I shouldn't edit `D:\Project\code-standards` — it's outside this workspace" | When this skill is active, rewriting `D:\Project\code-standards` for cross-project lessons IS part of the task. |
-| "I'll just suggest updating the skill instead of doing it" | Apply the rewrite directly and commit it in `D:\Project\code-standards`; only ask before deleting/reversing a core principle. |
+| "I shouldn't edit `D:\Project\skills\code-standards` — it's outside this workspace" | When this skill is active, rewriting `D:\Project\skills\code-standards` for cross-project lessons IS part of the task. |
+| "I'll just suggest updating the skill instead of doing it" | Apply the rewrite directly and commit it in `D:\Project\skills\code-standards`; only ask before deleting/reversing a core principle. |
 | "I'll append a new bullet at the bottom to be safe" | Rewrite and tighten in place. Respect file budgets so the skill gets sharper, not bloated. |
 | "This file is 420 lines, I'll split it later" | Split along SOLID boundaries now before adding more responsibilities. |
 | "Use `pip`/`setuptools` — it's simpler" | Python projects use Astral's `uv` + `ruff` + strict `ty`. No exceptions unless constrained by legacy runtime. |
