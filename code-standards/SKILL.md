@@ -5,7 +5,7 @@ description: Use ONLY when the user explicitly invokes /code-standards or asks t
 
 # Code Standards
 
-Personal, self-improving engineering playbook. Canonical copy: `D:\Project\skills\code-standards` in the shared `D:\Project\skills` git repo (registered in `~/.gemini/config/skills.json` for Antigravity/Gemini and NTFS-junctioned at `~/.claude/skills/code-standards` for Claude — editing here updates both simultaneously).
+Personal, self-improving engineering playbook. Canonical copy: `D:\Project\skills\code-standards` in the public `D:\Project\skills` git repo (registered in `~/.gemini/config/skills.json` for Antigravity/Gemini and NTFS-junctioned at `~/.claude/skills/code-standards` for Claude — editing here updates both simultaneously).
 
 **Violating the letter of these standards is violating their spirit.** Even when asked to "move fast", keep the baseline scaffold and gates intact — speed comes from small clean slices, not skipping foundations.
 
@@ -50,7 +50,7 @@ Read `core/self-improvement.md` for full rules. When `code-standards` is active,
 **Routing & rewrite discipline:**
 - **Repo-specific fact** (resource groups, table names, domain IDs) → update the repo's `AGENTS.md`, **never** `code-standards`.
 - **Cross-project standard or tool gotcha** → **rewrite the relevant `.md` file in `D:\Project\skills\code-standards` in place** (including `SKILL.md` or `core/*.md`). Compress, tighten, or replace stale text — never create an append-only `CHANGELOG.md`.
-- **Commit in `D:\Project\skills\code-standards`** with a concise Conventional Commit message explaining why (git history is the changelog) and report a 1-line note in your final response.
+- **Commit in `D:\Project\skills\code-standards`** with a concise Conventional Commit message explaining why (git history is the changelog). Do not push: the repo is public, so the user decides when. Report a 1-line note in your final response.
 - **Pause and ask first ONLY** before deleting an established core principle or reversing a hard rule.
 
 ## 5. Red Flags — Stop and Correct

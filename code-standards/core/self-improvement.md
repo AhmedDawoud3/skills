@@ -1,6 +1,6 @@
 # Self-Improvement Protocol
 
-`code-standards` is a living skill. Its canonical copy is `D:\Project\skills\code-standards` in the shared `D:\Project\skills` git repo (registered via `~/.gemini/config/skills.json` for Antigravity/Gemini and junctioned at `~/.claude/skills/code-standards` for Claude). Git history in that repo is the audit trail — **never** create a `CHANGELOG.md` or append-only learning log inside the skill.
+`code-standards` is a living skill. Its canonical copy is `D:\Project\skills\code-standards` in the public `D:\Project\skills` git repo (registered via `~/.gemini/config/skills.json` for Antigravity/Gemini and junctioned at `~/.claude/skills/code-standards` for Claude). Git history in that repo is the audit trail — **never** create a `CHANGELOG.md` or append-only learning log inside the skill.
 
 ## 1. Triggers (When to Run a Self-Improvement Pass)
 
@@ -19,7 +19,7 @@ Run a brief self-improvement check automatically whenever any of these occur whi
 | Project-specific fact, infra name, domain rule, exception | Target repo's `AGENTS.md` or `docs/DECISIONS.md` | Azure RG name, repo-specific ruff ignore, domain invariant |
 | Reusable tool quirk, stack rule, architecture pattern, workflow improvement | Rewrite the matching file in `D:\Project\skills\code-standards` | Windows `crapper` flag, new `ruff` rule, PyTorch test pattern |
 
-**Rule:** If you wouldn't want this rule in your *next unrelated project*, it does **not** belong in `code-standards`.
+**Rule:** If you wouldn't want this rule in your *next unrelated project*, it does **not** belong in `code-standards`. The repo is public, so files and commit messages never name a work repo, client or colleague.
 
 ## 3. Rewrite-in-Place Hygiene (Prevent Bloat)
 
@@ -39,7 +39,6 @@ Run a brief self-improvement check automatically whenever any of these occur whi
   ```pwsh
   git -C D:\Project\skills add -- code-standards
   git -C D:\Project\skills commit -m "chore(code-standards): <concise why/what>" -- code-standards
-  git -C D:\Project\skills push
   ```
-  *(No `Co-Authored-By` or AI attribution lines.)*
+  *(No `Co-Authored-By` or AI attribution lines. Do not push: the repo is public, so the user decides when.)*
 - **Report transparently**: Add a single concise line at the bottom of your final response stating which `code-standards` file(s) were rewritten and why (so the user can review or `git revert` in one command). If nothing warranted an update during the end-of-task retro, make no edits and move on cleanly.
