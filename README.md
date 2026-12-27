@@ -15,9 +15,9 @@ Paste this into Claude Code or Antigravity:
 ```text
 Set up the skills from https://github.com/AhmedDawoud3/skills for me.
 
-1. Ask me which skills I want (skill-maker, code-standards, university-all-nighter), which tools I use (Claude Code, Antigravity or both), and which folder to keep the repo in.
+1. Ask me which skills I want (skill-maker, code-standards, university-all-nighter), which tools I use (Claude Code, Antigravity or both), and which folder to keep the repo in. Suggest a short path without spaces and without my name in it, because it gets written into the files.
 2. Read the SKILL.md of each skill I chose. Tell me in two lines each what it does and what it may change on my computer. Wait for my OK.
-3. In the repo's .md files, except README.md, replace D:\Project\skills and D:/Project/skills with my folder. Leave the endings -work and -archive in place.
+3. In the repo's .md files, except README.md, replace D:\Project\skills and D:/Project/skills with my folder. Leave the endings -work and -archive in place. Commit this change locally and do not push it.
 4. Claude Code: link each chosen skill's folder to ~/.claude/skills/<name>. Use a junction on Windows and a symlink on macOS or Linux.
    Antigravity: add {"path": "<my folder>"} to "entries" in ~/.gemini/config/skills.json, and list the skills I did not choose under "exclude". Keep everything already in the file.
 5. If I chose skill-maker, it needs an interview skill called grill-me. If I do not have one, install grill-me and grilling from https://github.com/mattpocock/skills.
@@ -33,6 +33,7 @@ Then start a new session and type `/skill-maker`, `/code-standards` or `/univers
 - **The skills edit themselves.** When you correct one, it rewrites its own files and commits the change, so your copy drifts towards your taste. Look at the git log now and then.
 - **The paths are mine.** They point to `D:\Project\skills` until the setup prompt replaces them.
 - **Two homes.** `skill-maker` keeps private skills in a second folder next to this one, ending in `-work`. Create it when you first need it.
+- **Check before you push.** A public copy shows everything the skills learned, including your folder path. I block private words with a git hook of my own, which is not part of this repo.
 - **Tested on Windows 11 with PowerShell 7.** The commands inside the skills are PowerShell. I have not tried macOS or Linux.
 - **`code-standards` has strong opinions**, such as `uv`, `ruff` and strict typing for all Python. Fork it and change what you disagree with.
 
