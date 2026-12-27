@@ -45,6 +45,7 @@ h1 b{font-weight:700}
 .stage svg{display:block;width:100%;height:auto;max-height:clamp(230px,calc(100vh - var(--bar)),460px)}
 .stage.stack svg{max-height:clamp(170px,calc(100vh - var(--bar) - 185px),380px)}
 .tall{--bar:450px}.stage:has(#ctl button){--bar:400px}.tall:has(#ctl button),.tall .stage:has(#ctl button){--bar:468px}
+.stage:has(#ctl input){--bar:360px}.tall .stage:has(#ctl input){--bar:460px}
 .pane:empty{display:none}
 
 /* lesson text */

@@ -37,7 +37,7 @@ One kind of question per screen, or none:
 | Field | Question |
 |---|---|
 | `o:[right, wrong, ...]` | Pick one. **The right one comes first**, the page shuffles. `keep:1` sorts instead |
-| `gaps:"x <= {{b}};"` | Type the missing parts. `{{a\|b}}` accepts either. `plain:1` for prose, `pre` for a finished example beside it, `cap` for a caption |
+| `gaps:"x <= {{b}};"` | Type the missing parts. `{{a\|b}}` accepts either, so a list in any order gets every word in each gap. `plain:1` for prose, `pre` for a finished example beside it, `cap` for a caption |
 | `num:[['Label', 0.5]]` | Type numbers. Fractions work, tolerance 1% or 0.01, or a third value |
 | `order:[lines], dis:[extra]` | Put lines in order. `text:1` for sentences |
 | `rec:'model answer'` | Answer from memory, then compare |

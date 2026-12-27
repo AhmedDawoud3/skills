@@ -51,7 +51,7 @@ Averages from reviews, mostly of short lab studies. Good bets, not guarantees.
 - Pick what the student should be able to do, then the figure: a machine to drive, a curve to slide, a grid to step through, signals over time, a circuit with values on its wires.
 - Use the lecture's own example and numbers, to scale. If the slide has a diagram, keep its shapes and labels.
 - Show the same event in two views side by side when that is the insight (the circuit and its waveform).
-- Unlock only what the question needs (`free`). Hide the answer with `?` until the student commits.
+- Unlock only what the question needs (`free`). Hide the answer with `?` until the student commits. Labels give it away too: read every word in the figure against the question.
 - Text in a figure is 17 units or more in a 600-wide drawing, or it is unreadable on the laptop.
 - An algorithm with rounds gets a stepped figure with Back, Next and Play, and one line per round.
 

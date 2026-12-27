@@ -31,10 +31,10 @@ function figure(id,f,states,beats){
       else go(q=>{q[k]=q[k]?0:1;f.on?.(q,k)},'tapping '+k)})});
 }
 const apply=(s,p)=>{for(const q of [].concat(p??[]))if(typeof q==='function')q(s);else Object.assign(s,structuredClone(q));return s};
-const WHY=/\b(because|since|so that|which means|that is why|due to)\b/i;let mcq=0,longest=0;
+const WHY=/\b(because|since|so that|which means|that is why|due to)\b/i;let mcq=0;const longest=[];
 function options(id,o){
   if(!Array.isArray(o)||o.length<2)return F.push(id+': needs at least 2 options');const t=o.map(strip);if(new Set(t).size!==t.length)F.push(id+': repeated option');if(o.length<3)return;
-  mcq++;const c=t[0],w=t.slice(1),mx=Math.max(...w.map(x=>x.length));if(c.length>mx)longest++;
+  mcq++;const c=t[0],w=t.slice(1),mx=Math.max(...w.map(x=>x.length));if(c.length>mx)longest.push(id.replace(/^step /,''));
   if(c.length>1.5*mx&&c.length-mx>15)F.push(id+': gives itself away, the right option is much longer than the rest');
   if(WHY.test(c)&&!w.some(x=>WHY.test(x)))F.push(id+': gives itself away, only the right option explains itself');
   if(/[(:]/.test(c)&&!w.some(x=>/[(:]/.test(x)))F.push(id+': gives itself away, only the right option has a bracket or detail');
@@ -54,7 +54,7 @@ M.forEach(m=>{okT(m,'module '+m.title);if(!m.lec||!m.title||!m.steps?.length)F.p
       if(f){if(!by.has(f))by.set(f,{s:structuredClone(f.s||{}),st:[],b:[]});const g=by.get(f);try{apply(g.s,b.s);g.st.push(structuredClone(g.s));g.b.push({...b,free:b.free??(isQ(b)?'':f.free)});apply(g.s,b.then);g.st.push(structuredClone(g.s));g.b.push({free:b.unlock})}catch(e){F.push(`${n}: state change throws: ${e.message}`)}}});
     by.forEach((g,f)=>figure(id,f,g.st,g.b))})});
 I.push(`${M.length} modules, ${ids.size} steps (${tracks.map(t=>`${COURSE.tracks[t]}: ${count[t]||0}`).join(', ')})`);if(neu)I.push(`${figs} of ${neu} new-style steps have a figure`);
-if(mcq>7&&longest/mcq>.4)F.push(`the right option is the longest in ${longest} of ${mcq} questions, aim for about 1 in 4`);else I.push(`right option longest in ${longest} of ${mcq} questions`);
+if(mcq>7&&longest.length/mcq>.4)F.push(`the right option is the longest in ${longest.length} of ${mcq} questions, aim for about 1 in 4. Lengthen a wrong option in some of: ${longest.join(', ')}`);else I.push(`right option longest in ${longest.length} of ${mcq} questions`);
 LAB.forEach(l=>{okT(l,'calculation '+l.id);for(let i=0;i<300;i++){let r;try{r=l.make()}catch(e){F.push(`calculation ${l.id} throws: ${e.message}`);break}if(!r.p||!r.sol||!r.f?.length||!r.f.every(f=>Number.isFinite(f[1]))||bad.test(r.p+r.sol)){F.push(`calculation ${l.id}: bad answer or missing text`);break}}});
 const dr=new Set();ESSAYS.forEach(e=>{okT(e,'drill '+e.id);if(dr.has(e.id))F.push('drill '+e.id+': repeated id');dr.add(e.id);if(!e.title||!(e.lines||e.code||(e.points?.length&&e.model)))F.push(`drill ${e.id}: needs a title and lines, code, or points with a model answer`)});
 MOCK.forEach(x=>{okT(x,'mock '+x.id);if(!x.mins||!x.title)F.push(`mock ${x.id}: needs title and mins`);x.qs.forEach((q,i)=>{const s=q.rub.reduce((a,r)=>a+r[1],0);if(Math.abs(s-q.marks)>1e-6)F.push(`mock ${x.id} question ${i+1}: rubric adds to ${s}, marks say ${q.marks}`);if(!q.model)F.push(`mock ${x.id} question ${i+1}: no model answer`);if(badT.test(q.q+q.model))F.push(`mock ${x.id} question ${i+1}: shows undefined`)})});
