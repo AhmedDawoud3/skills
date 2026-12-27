@@ -92,7 +92,12 @@ CHEAT.push(['Heading', '<p>...</p>', 'new']);
 
 ## 4. Traps
 
-- Formulas: `<div class="eq tex">LaTeX</div>`. Double every backslash inside a JS string, write `&amp;` for `&`, `^{\\prime}` for `'`, and no `<`.
+- Formulas: `<div class="eq tex">LaTeX</div>`. Double every backslash inside a JS string, write `&amp;` for `&`, `^{\\prime}` for `'`, and no `<`. No `$$` around it, that shows on the page.
+- Beside `num` or `gaps` a figure gets half the width. Draw it about 600 wide, or its labels are too small to read.
+- `arrow(d)` takes a path string, such as `'M60 160L250 160'`. The colour variables have capital letters: `--A`, `--At`, `--onA`.
+- A `LAB` that returns `fig` does not show `p`. Put the numbers into the figure, or leave `fig` out.
+- `lines` of sentences instead of code need `text:1`, or they appear in the code font.
+- Check every `LAB` against a second calculation written in Python from the printed question, 40 random sets each.
 - Straight quotes and apostrophes inside a string of the same quote break the file. Use template strings for prose.
 - A replacement by regular expression across a content file has broken trainers before. Replace exact text that occurs once.
 - A step name in `free` must exist in the state, the controls or the actions. `build.js` checks it.
