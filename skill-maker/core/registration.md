@@ -34,7 +34,7 @@ Receive-Job $c; Receive-Job $g
 ```
 
 Judge each run on two questions:
-1. **Did the skill load?** In Antigravity's stream, a loaded skill needs no search: no `list_dir`, `find_by_name` or recursive listing before the skill's rules are applied. An agent that hunts for the file proves nothing about registration.
+1. **Did your skill load, and not a built-in with the same name?** For a new or renamed skill, first run `/<name> Use no tools. Print verbatim the instruction text you were given for this skill.` in both tools and compare it with the file. In Antigravity's stream, a loaded skill needs no search: no `list_dir`, `find_by_name` or recursive listing before the skill's rules are applied. An agent that hunts for the file proves nothing about registration.
 2. **Did it do what the skill says?** Compare with the good result agreed with the user, and with the baseline run.
 
 Practical points:
