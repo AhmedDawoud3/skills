@@ -8,7 +8,7 @@ Run in this order after any change. Commands are PowerShell 7. Set `$n` to the s
 New-Item -ItemType Junction -Path "$HOME\.claude\skills\$n" -Target "D:\Project\skills\$n"
 ```
 
-Antigravity needs nothing per skill. `~/.gemini/config/skills.json` has an entry for `D:/Project/skills`, which is scanned one level deep.
+Antigravity needs nothing per skill. `~/.gemini/config/skills.json` has an entry for `D:/Project/skills`, which is scanned one level deep. For a skill that only Claude Code should load, add its name to that entry's `exclude` list.
 
 If something already exists at the junction path, it is a real copy: handle it with "Moving a skill in" in `modes/update.md`.
 

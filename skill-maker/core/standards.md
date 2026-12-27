@@ -12,7 +12,7 @@ Move up a tier when a file breaks its budget or when most runs load text they do
 
 ## 2. Frontmatter
 
-- `name`: lowercase letters, digits and hyphens. Same as the folder name. It must not match a built-in command of either tool: the built-in wins silently. Antigravity has its own `/grill-me`, for example.
+- `name`: lowercase letters, digits and hyphens. Same as the folder name. It must not match a built-in command of a tool that loads it: the built-in wins silently. If one tool already has the feature built in, make the skill for the other tool only (`core/registration.md`, step 1), as with `grill-me`.
 - `description`: when to use it, not how it works. An agent that reads a workflow summary there may follow the summary and skip the body.
   - Start with "Use when", or include a "Use when" sentence.
   - List the phrases the user really says, including `/name`.

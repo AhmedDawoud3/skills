@@ -25,7 +25,7 @@ Every mode that changes files ends with `core/registration.md`: lint, live test 
 
 1. **One real copy.** A skill's files exist only in `D:\Project\skills`. Everything else is a link or a config entry.
 2. **Both tools, always.** Name the action, not one tool's function. Where a tool name helps, give both (`core/standards.md`).
-3. **Full grilling for New and Capture.** Run the `grilling` skill to the end, whatever the skill's size. A list of defaulted questions is not an interview.
+3. **Full grilling for New and Capture.** Run the `grill-me` skill to the end, whatever the skill's size. A list of defaulted questions is not an interview.
 4. **Smallest tier that fits.** One file until there is a reason for more.
 5. **Self-improvement is on by default.** For a fixed procedure, ask the user whether to include it (`core/self-improvement.md`).
 6. **Done means proven.** The linter passes, and a live run in Claude Code and in Antigravity shows the behaviour. Report what each run printed.

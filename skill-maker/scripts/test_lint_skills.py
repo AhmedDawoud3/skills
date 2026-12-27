@@ -24,13 +24,13 @@ def main() -> None:
         repo, claude, gemini = root / "repo", root / "claude", root / "gemini"
         lint.CLAUDE_SKILLS, lint.OTHER_SKILL_DIRS, lint.PLUGIN_CACHE = claude, [gemini], root / "plugins"
         lint.GEMINI_CONFIG = root / "skills.json"
-        lint.GEMINI_CONFIG.write_text(json.dumps({"entries": [{"path": str(repo), "exclude": ["bad"]}]}), "utf-8")
+        lint.GEMINI_CONFIG.write_text(json.dumps({"entries": [{"path": str(repo), "include_only": ["good"], "exclude": ["claude-only"]}]}), "utf-8")
 
         good = make_skill(repo, "good", "---\nname: good\ndescription: Use when testing.\n---\nSee `core/a.md`.\n")
         (good / "core").mkdir()
         (good / "core/a.md").write_text("fine\n", encoding="utf-8")
         assert lint.check_frontmatter(good) + lint.check_files(good) + lint.check_copies(good, True) == []
-        assert lint.gemini_loads(good)
+        assert lint.gemini_configured(good) and lint.gemini_configured(repo / "claude-only")
         assert "no junction" in messages(lint.check_registration(good), "ERROR")
 
         bad = make_skill(

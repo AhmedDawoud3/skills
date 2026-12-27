@@ -8,7 +8,7 @@
 
 ## 2. Grill
 
-Run the `grilling` skill in full. Look up facts yourself and ask only for decisions. Before you leave this step, the user has settled:
+Run the `grill-me` skill in full. In Antigravity, read `D:\Project\skills\grill-me\SKILL.md` and follow it, because `/grill-me` there is a different, built-in command. Look up facts yourself and ask only for decisions. Before you leave this step, the user has settled:
 
 - **Trigger:** the words they will type, and whether it may start by itself.
 - **Outcome:** what exists afterwards, and one example of a good result.

@@ -100,13 +100,14 @@ def check_files(skill: Path) -> list[Finding]:
     return findings
 
 
-def gemini_loads(skill: Path) -> bool:
+def gemini_configured(skill: Path) -> bool:
+    """True when Antigravity loads the skill, or excludes it by name on purpose."""
     if not GEMINI_CONFIG.exists():
         return False
     for entry in json.loads(GEMINI_CONFIG.read_text(encoding="utf-8")).get("entries", []):
         only, exclude = entry.get("include_only"), entry.get("exclude", [])
         if Path(entry["path"]).expanduser().resolve() == skill.parent.resolve():
-            if (only is None or skill.name in only) and skill.name not in exclude:
+            if only is None or skill.name in only or skill.name in exclude:
                 return True
     return False
 
@@ -118,7 +119,7 @@ def check_registration(skill: Path) -> list[Finding]:
         findings.append(("ERROR", f"Claude: no junction at {link}"))
     elif link.resolve() != skill.resolve():
         findings.append(("ERROR", f"Claude: {link} is not a link to {skill}"))
-    if not gemini_loads(skill):
+    if not gemini_configured(skill):
         findings.append(("ERROR", f"Antigravity: {GEMINI_CONFIG} does not cover {skill}"))
     return findings
 
