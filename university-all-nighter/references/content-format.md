@@ -29,7 +29,7 @@ M.push({lec:'Lec 3', title:'State machines', track:'new', steps:[ ... ]});
 | `then`, `ms` | State change after the answer. A list plays as an animation, one entry every `ms` |
 | `unlock` | Names that become free after the answer |
 | `fig` | Another figure for this screen, or `null` for none |
-| `say`, `hook`, `more` | Text beside the figure, memory hook, hidden detail |
+| `say`, `hook`, `more` | Text beside the figure, memory hook, hidden detail. Beside typed answers use `pre` with `fig:null`, the hook then comes after the answer |
 | `x` | One line of why, shown after the answer |
 | `hint` | Replaces the grey help line in the bar |
 

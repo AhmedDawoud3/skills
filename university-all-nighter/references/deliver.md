@@ -16,7 +16,7 @@ python -I scripts/visual_check.py "<built.html>" "<temp shots folder>"   # five 
 
 **Claude Code, or any tool with artifacts.** Read the artifact server's page rules first. Create the artifact from the built file, private. Declare two capabilities: `db`, so progress follows the student's account (document `progress/me`, owner reads and writes), and `sample`, which turns on "I'm stuck, explain". When updating, republish to the same artifact so progress stays, and keep both capabilities declared.
 
-**Antigravity, or no artifacts.** The built file is complete on its own. Leave it in the course folder and give a clickable `file://` link. Progress stays in that browser, and the map page has buttons to save and load it as a file. The "I'm stuck" button hides itself.
+**Antigravity, or no artifacts.** The built file is complete on its own. Leave it in the course folder and give a clickable `file://` link. Progress stays in that browser, and the map page has buttons to save and load it as a file. "I'm stuck, explain" copies a ready question with the lecture text of the step, to paste into any assistant.
 
 Publish only after both checks pass, never at the same time.
 

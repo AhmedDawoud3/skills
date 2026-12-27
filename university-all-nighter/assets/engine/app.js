@@ -62,17 +62,17 @@ let X=null; // what is on screen now
 function screen(o){
   document.title=COURSE.title;
   $('#v').innerHTML=`<div class="step ${o.o&&long(o.o)?'tall':''}"><div class="wrap">${o.segs?`<ol class="beats" aria-label="Screen ${o.segs[0]+1} of ${o.segs[1]}">${Array.from({length:o.segs[1]},(_,k)=>`<li class="${k<=o.segs[0]?'on':''}"></li>`).join('')}</ol>`:'<div class="beats"></div>'}
-  <div class="where">${o.where}<span class="end"><button class="link" id="stuck" aria-expanded="false" hidden>I'm stuck, explain</button></span></div></div>
+  <div class="where">${o.where}<span class="end"><button class="link" id="stuck" aria-expanded="false">I'm stuck, explain</button></span></div></div>
   <div class="wrap"><h1 id="ask">${o.ask}</h1></div>
   <div class="field"><div class="wrap"><div class="stage" id="stage"><div class="pane"><div id="left"></div><div class="ctl" id="ctl"></div></div><div class="pane" id="right"></div>
-  <aside class="help" id="help" hidden aria-label="Ask Claude about this"><div class="chips"><button data-q="Explain this more simply.">Simpler</button><button data-q="Give me a hint, not the answer.">Just a hint</button><button data-q="Walk me through one more small example.">Another example</button></div>
+  <aside class="help" id="help" hidden aria-label="Ask about this step"><div class="chips"><button data-q="Explain this more simply.">Simpler</button><button data-q="Give me a hint, not the answer.">Just a hint</button><button data-q="Walk me through one more small example.">Another example</button></div>
   <form id="helpf"><input id="helpq" aria-label="Your question" placeholder="Ask about this step" autocomplete="off"><button>Ask</button></form><p class="reply" id="reply" aria-live="polite"></p></aside></div></div></div>
   <div class="act"><div class="wrap"><div class="opts" id="opts"></div><p class="say quiet" id="say" aria-live="polite"></p><button class="link" id="alt" hidden></button><button class="go" id="go" hidden>Continue</button></div></div></div>`;
-  X=o;$('#stuck').hidden=!sample;$('#stuck').onclick=()=>help($('#help').hidden);
+  X=o;$('#stuck').onclick=()=>help($('#help').hidden);
   $$('.chips button',$('#help')).forEach(b=>b.onclick=()=>askClaude(b.dataset.q));$('#helpf').onsubmit=e=>{e.preventDefault();const q=$('#helpq').value.trim();if(q)askClaude(q)};
   $('#go').onclick=()=>X.go?.();
 }
-const long=o=>o.length>2&&o.reduce((n,t)=>n+strip(t).length,0)>44||o.some(t=>strip(t).length>26);
+const long=o=>{const n=o.map(t=>strip(t).replace(/[\[\]]/g,'').length);return n.length>2&&n.reduce((a,b)=>a+b)>44||n.some(x=>x>26)};
 const say=(h,quiet)=>{const s=$('#say');s.innerHTML=h;s.classList.toggle('quiet',!!quiet)};
 const go=(t,fn,focus=true)=>{const b=$('#go');b.textContent=t;b.hidden=false;X.go=fn;if(focus)b.focus({preventScroll:true})};
 const verdict=(ok,h)=>say((ok?'<strong class="g">✓ Right.</strong> ':'<strong>Not this time.</strong> ')+h);
@@ -119,6 +119,7 @@ function beat(step,i,where,segs,done,next){
     const ps=[].concat(b.then??[]);if(b.unlock)free=new Set(b.unlock.split(' '));
     if(fig&&!own)ps.length?ps.forEach((p,k)=>setTimeout(()=>{if(L.isConnected){apply(F,p);draw()}},k*(b.ms||650))):draw();
     else if(fig&&ps.length){apply(F,ps);draw()}
+    if(own&&b.hook)R.insertAdjacentHTML('beforeend',text);
     verdict(ok,tint(h||''));if(b.more)moreLink(b.more,tint);go(next?.label||'Continue',next)};
   if(o){$('#opts').className='opts '+(long(b.o)?'long':'');const digits=o.every(x=>/^\d$/.test(strip(x.t)));
     $('#opts').innerHTML=order.map((x,k)=>`<button data-k="${x.k}" data-key="${digits?strip(x.t):k+1}"><span>${x.t}</span>${digits?'':` <kbd>${k+1}</kbd>`}</button>`).join('');
@@ -253,16 +254,20 @@ function mock(){
 /* ---------- Cheat sheet ---------- */
 function cheat(){X=null;$('#v').innerHTML=`<div class="wrap page"><h1>Cheat sheet</h1>${TK.map(t=>{const c=CHEAT.filter(x=>(x[2]||TK[0])===t);return c.length?`<h2 style="margin-top:26px">${TRACKS[t]}</h2><div class="cheat" style="margin-top:8px">${c.map(x=>`<section><h3>${x[0]}</h3>${x[1]}</section>`).join('')}</div>`:''}).join('')}</div>`}
 
-/* ---------- I'm stuck: Claude answers from this step's lecture text (only where the page runs on claude.ai) ---------- */
-let sample=null,ctlA=null;(async()=>{try{sample=await self.claude?.use('sample')||null}catch{}if(sample&&$('#stuck'))$('#stuck').hidden=false})();
+/* ---------- I'm stuck: on claude.ai Claude answers from this step's lecture text. Elsewhere the same question is copied, to paste into any assistant ---------- */
+let sample=null,ctlA=null;(async()=>{try{sample=await self.claude?.use('sample')||null}catch{}})();
+const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}};
 function help(on){$('#help').hidden=!on;$('#stuck').setAttribute('aria-expanded',on);$('#stuck').textContent=on?'Close help':"I'm stuck, explain";
   const l=$('#left').parentElement,r=$('#right'),st=$('#stage');if(on)X.cls=st.className;st.className=on?'stage':X.cls||st.className;const hideL=X.side==='left'||!$('#left').innerHTML;
   l.hidden=on?hideL:!$('#left').innerHTML;r.hidden=on&&!(hideL&&r.innerHTML);$('#help').style.order=hideL&&r.innerHTML?-1:0;if(on)$('#helpq').focus({preventScroll:true})}
 async function askClaude(q){
-  const out=$('#reply'),x=X;ctlA?.abort();const c=ctlA=new AbortController();out.textContent='Asking Claude...';
+  const out=$('#reply'),x=X;ctlA?.abort();const c=ctlA=new AbortController();
   const id=S.cur?.id;if(TAB==='learn'&&id)S.stuck[id]=(S.stuck[id]||0)+1;S.qs=[...S.qs,{id:TAB==='learn'?id:lastP,q,d:Date.now()}].slice(-60);save();
   const F=x.F?JSON.stringify(x.F()).slice(0,600):'';
-  try{const r=await sample(`You are helping a student with one step of a ${COURSE.title} trainer, days before the exam. Use only the lecture text below; say so if it does not cover the question. Answer in at most 4 short sentences of plain text, no markdown. Explain any term you use.${x.open?'':' The student has not answered the question on screen yet: guide them, and do not state its answer.'}\n\nStep: ${x.title||''}\nLecture text:\n${x.lec||''}\n\nOn screen: "${strip($('#ask').innerHTML)}"${F?'\nFigure state: '+F:''}\n\nStudent: ${q}`,{signal:c.signal,onText:({text})=>{if(c===ctlA)out.textContent=text}});if(c===ctlA)out.textContent=r.text}
+  const p=`You are helping a student with one step of a ${COURSE.title} trainer, days before the exam. Use only the lecture text below; say so if it does not cover the question. Answer in at most 4 short sentences of plain text, no markdown. Explain any term you use.${x.open?'':' The student has not answered the question on screen yet: guide them, and do not state its answer.'}\n\nStep: ${x.title||''}\nLecture text:\n${x.lec||''}\n\nOn screen: "${strip($('#ask').innerHTML)}"${F?'\nFigure state: '+F:''}\n\nStudent: ${q}`;
+  if(!sample){out.textContent=await copy(p)?'Copied, with the lecture text of this step. Paste it into Antigravity, Gemini or Claude.':'The browser did not allow copying.';return}
+  out.textContent='Asking Claude...';
+  try{const r=await sample(p,{signal:c.signal,onText:({text})=>{if(c===ctlA)out.textContent=text}});if(c===ctlA)out.textContent=r.text}
   catch(e){if(c===ctlA)out.textContent=e.code==='rate_limited'?'Claude is busy. Wait a moment and ask again.':e.code==='not_granted'?'Claude was not allowed on this page, so there is no answer.':'No answer came back. Ask again.'}
 }
 

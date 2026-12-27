@@ -48,7 +48,7 @@ M.forEach(m=>{okT(m,'module '+m.title);if(!m.lec||!m.title||!m.steps?.length)F.p
     if(s.fig||B.some(b=>b.fig))figs++;
     const by=new Map();B.forEach((b,i)=>{const n=`${id} screen ${i+1}`,f=b.fig===undefined?s.fig:b.fig;
       if(!b.ask)F.push(n+': has no ask');else if(strip(b.ask).length>130)W.push(`${n}: the question is ${strip(b.ask).length} characters, aim for one short sentence`);
-      if(strip(b.say).length>330)W.push(`${n}: ${strip(b.say).length} characters of text, move some to more`);if(b.o)options(n,b.o);if(b.gaps&&!/\{\{.+?\}\}/.test(b.gaps))F.push(n+': gaps has no {{answer}}');
+      if(strip(b.say).length>330)W.push(`${n}: ${strip(b.say).length} characters of text, move some to more`);if(b.o)options(n,b.o);if(b.say&&(b.gaps||b.num||b.order||b.rec!==undefined))F.push(n+': say is not shown beside inputs, use pre');if(b.pre&&f)F.push(n+': pre is not shown when there is a figure');if(b.gaps&&!/\{\{.+?\}\}/.test(b.gaps))F.push(n+': gaps has no {{answer}}');
       if(b.num&&!b.num.every(x=>Number.isFinite(x[1])))F.push(n+': a number answer is not a number');if(isQ(b)&&b.rec===undefined&&!b.x&&!b.gaps&&!b.order)W.push(n+': no explanation (x)');
       if(s.c)(strip([b.ask,b.say,b.x].join(' ')).match(/\[(\w+)\]/g)||[]).forEach(k=>{if(!s.c[k.slice(1,-1)])W.push(`${n}: ${k} has no colour code`)});if(badT.test([b.ask,b.say,b.x,b.more,b.rec].join(' ')))F.push(n+': text shows undefined');
       if(f){if(!by.has(f))by.set(f,{s:structuredClone(f.s||{}),st:[],b:[]});const g=by.get(f);try{apply(g.s,b.s);g.st.push(structuredClone(g.s));g.b.push({...b,free:b.free??(isQ(b)?'':f.free)});apply(g.s,b.then);g.st.push(structuredClone(g.s));g.b.push({free:b.unlock})}catch(e){F.push(`${n}: state change throws: ${e.message}`)}}});
