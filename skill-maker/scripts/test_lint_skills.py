@@ -23,8 +23,10 @@ def main() -> None:
         root = Path(tmp)
         repo, claude, gemini = root / "repo", root / "claude", root / "gemini"
         lint.CLAUDE_SKILLS, lint.OTHER_SKILL_DIRS, lint.PLUGIN_CACHE = claude, [gemini], root / "plugins"
-        lint.GEMINI_CONFIG = root / "skills.json"
-        lint.GEMINI_CONFIG.write_text(json.dumps({"entries": [{"path": str(repo), "include_only": ["good"], "exclude": ["claude-only"]}]}), "utf-8")
+        work = root / "work"
+        lint.REPO, lint.GEMINI_CONFIG = repo, root / "config/skills.json"
+        lint.GEMINI_CONFIG.parent.mkdir()
+        lint.GEMINI_CONFIG.write_text(json.dumps({"entries": [{"path": str(repo), "include_only": ["good"], "exclude": ["claude-only"]}, {"path": str(work)}]}), "utf-8")
 
         good = make_skill(repo, "good", "---\nname: good\ndescription: Use when testing.\n---\nSee `core/a.md`.\n")
         (good / "core").mkdir()
@@ -44,6 +46,10 @@ def main() -> None:
             assert expected in errors, expected
         for expected in ("Use when", "Claude-only frontmatter: model", "budget 150", "AskUserQuestion"):
             assert expected in warnings, expected
+
+        make_skill(work, "private", "---\nname: private\ndescription: Use when testing.\n---\n")
+        assert lint.find_skill("private") == (work / "private").resolve()
+        assert {"good", "bad", "private"} <= set(lint.lint_library())
 
         folded, _ = lint.parse_frontmatter("---\nname: a\ndescription: >\n  Use when\n  folded.\n---\n")
         assert folded["description"] == "Use when folded."

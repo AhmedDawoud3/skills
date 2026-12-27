@@ -115,11 +115,13 @@ def gemini_configured(skill: Path) -> bool:
 def check_registration(skill: Path) -> list[Finding]:
     findings: list[Finding] = []
     link = CLAUDE_SKILLS / skill.name
-    if not link.exists():
+    if not CLAUDE_SKILLS.parent.is_dir():
+        pass  # Claude Code is not installed
+    elif not link.exists():
         findings.append(("ERROR", f"Claude: no junction at {link}"))
     elif link.resolve() != skill.resolve():
         findings.append(("ERROR", f"Claude: {link} is not a link to {skill}"))
-    if not gemini_configured(skill):
+    if GEMINI_CONFIG.parents[1].is_dir() and not gemini_configured(skill):
         findings.append(("ERROR", f"Antigravity: {GEMINI_CONFIG} does not cover {skill}"))
     return findings
 
@@ -149,6 +151,17 @@ def check_copies(skill: Path, in_repo: bool) -> list[Finding]:
     return findings
 
 
+def homes() -> list[Path]:
+    """This repo, plus every other folder registered with Antigravity."""
+    entries = json.loads(GEMINI_CONFIG.read_text(encoding="utf-8")).get("entries", []) if GEMINI_CONFIG.exists() else []
+    found = [REPO] + [Path(entry["path"]).expanduser() for entry in entries]
+    return list(dict.fromkeys(path.resolve() for path in found if path.is_dir()))
+
+
+def find_skill(name: str) -> Path:
+    return next((home / name for home in homes() if (home / name).is_dir()), REPO / name)
+
+
 def lint_skill(skill: Path) -> list[Finding]:
     if not (skill / "SKILL.md").is_file():
         return [("ERROR", f"no SKILL.md in {skill}")]
@@ -156,16 +169,16 @@ def lint_skill(skill: Path) -> list[Finding]:
 
 
 def lint_library() -> dict[str, list[Finding]]:
-    results = {p.name: lint_skill(p) for p in sorted(REPO.iterdir()) if p.is_dir() and p.name[0] != "."}
-    for path in sorted(CLAUDE_SKILLS.iterdir()):
+    results = {p.name: lint_skill(p) for home in homes() for p in sorted(home.iterdir()) if p.is_dir() and p.name[0] != "."}
+    for path in sorted(CLAUDE_SKILLS.iterdir()) if CLAUDE_SKILLS.is_dir() else []:
         if path.name in results or path.name[0] == "." or not (path / "SKILL.md").is_file():
             continue
-        results[f"{path.name} (not in repo)"] = check_copies(path, False)
+        results[f"{path.name} (not in a skills repo)"] = check_copies(path, False)
     return results
 
 
 def main(argv: list[str]) -> int:
-    results = {argv[0]: lint_skill(REPO / argv[0])} if argv else lint_library()
+    results = {argv[0]: lint_skill(find_skill(argv[0]))} if argv else lint_library()
     for name, findings in results.items():
         for level, message in findings:
             print(f"{level:5} {name}: {message}")

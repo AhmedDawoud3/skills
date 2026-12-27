@@ -12,7 +12,7 @@ Move up a tier when a file breaks its budget or when most runs load text they do
 
 ## 2. Frontmatter
 
-- `name`: lowercase letters, digits and hyphens. Same as the folder name. It must not match a built-in command of a tool that loads it: the built-in wins silently. If one tool already has the feature built in, make the skill for the other tool only (`core/registration.md`, step 1), as with `grill-me`.
+- `name`: lowercase letters, digits and hyphens. Same as the folder name. It must not match a built-in command of a tool that loads it: the built-in wins silently. If one tool already has the feature built in, make the skill for the other tool only (`core/registration.md`, step 1), as with `grill-me`, which Antigravity has built in.
 - `description`: when to use it, not how it works. An agent that reads a workflow summary there may follow the summary and skip the body.
   - Start with "Use when", or include a "Use when" sentence.
   - List the phrases the user really says, including `/name`.
@@ -61,7 +61,7 @@ Describe the action. If the exact tool matters, name both:
 | Search files | `Grep`, `Glob` | `grep_search`, `find_by_name` |
 | Start a subagent | `Agent` | `invoke_subagent` |
 | Search the web | `WebSearch` | `search_web` |
-| Use another skill | `Skill` | Read `D:\Project\skills\<name>\SKILL.md` and follow it |
+| Use another skill | `Skill` | Read `~/.claude/skills/<name>/SKILL.md` and follow it |
 
 - Refer to other skills by name. Refer to a skill's own files by path relative to its `SKILL.md`.
 - Commands are PowerShell 7 unless the skill says otherwise. Use only programs that are on the user's own path: `rg`, for example, exists inside Claude Code's Bash but not in PowerShell.

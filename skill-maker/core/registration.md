@@ -1,14 +1,14 @@
 # Register, Prove, Ship
 
-Run in this order after any change. Commands are PowerShell 7. Set `$n` to the skill name first.
+Run in this order after any change. Commands are PowerShell 7. First set `$n` to the skill name and `$repo` to its home, `D:\Project\skills` or `D:\Project\skills-work`.
 
 ## 1. Link (new or moved skills only)
 
 ```powershell
-New-Item -ItemType Junction -Path "$HOME\.claude\skills\$n" -Target "D:\Project\skills\$n"
+New-Item -ItemType Junction -Path "$HOME\.claude\skills\$n" -Target "$repo\$n"
 ```
 
-Antigravity needs nothing per skill. `~/.gemini/config/skills.json` has an entry for `D:/Project/skills`, which is scanned one level deep. For a skill that only Claude Code should load, add its name to that entry's `exclude` list.
+Antigravity needs nothing per skill. `~/.gemini/config/skills.json` has an entry for each home, scanned one level deep. For a skill that only Claude Code should load, add its name to the entry's `exclude` list.
 
 If something already exists at the junction path, it is a real copy: handle it with "Moving a skill in" in `modes/update.md`.
 
@@ -27,7 +27,7 @@ Use the test prompt agreed with the user: a realistic request, not "what does th
 ```powershell
 $dir = Join-Path ([IO.Path]::GetTempPath()) "skilltest-$n"; New-Item -ItemType Directory -Force $dir | Out-Null
 $prompt = '/<name> <realistic request>'
-$c = Start-ThreadJob { Set-Location $using:dir; $using:prompt | claude -p --add-dir D:\Project\skills 2>&1 }
+$c = Start-ThreadJob { Set-Location $using:dir; $using:prompt | claude -p --add-dir $using:repo 2>&1 }
 $g = Start-ThreadJob { Set-Location $using:dir; agy -p $using:prompt --output-format stream-json --print-timeout 90s 2>&1 }
 Wait-Job $c, $g -Timeout 100 | Out-Null
 Receive-Job $c; Receive-Job $g
@@ -45,15 +45,17 @@ Practical points:
 - Use PowerShell. Git Bash rewrites `/name` into a Windows path.
 - A timeout is not a pass. Rerun with a smaller prompt.
 
-## 4. Commit and push
+## 4. Commit, and push if private
 
 ```powershell
-git -C D:\Project\skills add -- $n
-git -C D:\Project\skills commit -m "feat($n): <what changed>" -m "<why, and what the live test showed>" -- $n
-git -C D:\Project\skills push
+git -C $repo add -- $n
+git -C $repo commit -m "feat($n): <what changed>" -m "<why, and what the live test showed>" -- $n
+if ($repo -like '*skills-work') { git -C $repo push }
 ```
 
-Keep `-- $n` on both commands, because another session may have work staged for a different skill. If the push is rejected, run `git pull --rebase` and push again. Types: `feat` new behaviour, `fix` correction, `refactor` same behaviour, `chore` upkeep.
+Keep `-- $n` on both commands, because another session may have work staged for a different skill. If a push is rejected because the remote moved on, run `git pull --rebase` and push again. Types: `feat` new behaviour, `fix` correction, `refactor` same behaviour, `chore` upkeep.
+
+`D:\Project\skills` is public, and a push cannot be taken back. Tell the user which commits are waiting, and push when they say so. A git hook refuses commits that contain private words. Reword the text. Never use `--no-verify`.
 
 ## 5. Report
 

@@ -2,14 +2,15 @@
 
 ## 1. Check that it should exist
 
-- Search the names and descriptions of installed skills: `D:\Project\skills`, `~/.claude/skills`, and enabled plugins. If one covers most of the request, propose **Update** instead.
+- Search the names and descriptions of installed skills: both homes, `~/.claude/skills`, and enabled plugins. If one covers most of the request, propose **Update** instead.
 - A rule that a linter, formatter or hook can enforce belongs there. A fact about one repo belongs in its `AGENTS.md`.
 - Say so in one line if either applies. The user decides.
 
 ## 2. Grill
 
-Run the `grill-me` skill in full. In Antigravity, read `D:\Project\skills\grill-me\SKILL.md` and follow it, because `/grill-me` there is a different, built-in command. Look up facts yourself and ask only for decisions. Before you leave this step, the user has settled:
+Run the `grill-me` skill in full. In Antigravity, read `~/.claude/skills/grill-me/SKILL.md` and follow it, because `/grill-me` there is a different, built-in command. Look up facts yourself and ask only for decisions. Before you leave this step, the user has settled:
 
+- **Home:** public or work? If the skill must name people, clients, companies, internal links or private paths, it is work.
 - **Trigger:** the words they will type, and whether it may start by itself.
 - **Outcome:** what exists afterwards, and one example of a good result.
 - **Out of scope:** what it must not do or touch.
@@ -28,7 +29,7 @@ If nothing goes wrong, tell the user the skill may not be needed, and let them d
 
 ## 4. Write
 
-Write `D:\Project\skills\<name>` following `core/standards.md`. Cover the baseline failures and the user's decisions, and nothing speculative.
+Write `<home>\<name>` following `core/standards.md`. Cover the baseline failures and the user's decisions, and nothing speculative.
 
 ## 5. Ship
 
