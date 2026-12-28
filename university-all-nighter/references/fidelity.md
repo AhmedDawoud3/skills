@@ -23,6 +23,8 @@ Search the finished text for claims the course never made: better, best, usually
 - Explaining what a slide's formula says is fine. Adding facts is not.
 - Reproduce the professor's diagram shapes and labels exactly. Do not invent flowcharts: the student gets asked for the ones in the lectures.
 - Every worked example was recomputed, including the slide's totals.
+- Go through the image-heavy pages that `extract_sources.py` lists and name the step that covers each one. A table or chart that exists only as a picture is the first thing to get lost.
+- A shortened code keeps everything the question's text asks for, such as constants or a named method.
 
 If the student says something is not in the slides, check the source, fix it, and look for the same kind of problem in the rest.
 
