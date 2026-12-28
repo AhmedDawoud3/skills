@@ -38,7 +38,7 @@ Close to the exam, ship early: hand over the new track first, then add the rest 
 
 ## The page
 
-Four tabs, the same for every course: **Learn** (with the map of all steps), **Practice** (one mixed queue of learned steps, calculations and written drills, missed ones first), **Mock exam**, **Cheat sheet**. One thin line shows steps left and when they end at the student's own speed. No plan page, no scores from earlier exams.
+Four tabs, the same for every course: **Learn** (with the map of all steps), **Practice** (one mixed queue of learned steps, calculations and written drills, missed ones first; under Written, a list opens any question directly), **Mock exam**, **Cheat sheet**. One thin line shows steps left and when they end at the student's own speed. No plan page, no scores from earlier exams.
 
 The engine is in `assets/engine/`. Content files never touch it. If a course needs something it cannot do, add it to the engine so the next course has it, extend `assets/example/course.js` to show it, and rebuild the example as the test.
 

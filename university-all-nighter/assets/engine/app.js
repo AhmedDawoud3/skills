@@ -198,12 +198,12 @@ function queue(){
   return p.f==='miss'?q.filter(i=>{const c=S.cards[i.id];return c&&c.last&&c.box<2&&c.wrong}):q;
 }
 let lastP=null;
-function practice(){
+function practice(want){
   const q=queue(),score=i=>{const c=S.cards[i.id];return c?c.box*1e13+c.last:Math.random()*1e3},pool=q.length>1?q.filter(i=>i.id!==lastP):q;
   const kinds=[...new Set(pool.map(i=>i.kind))],w={step:6,calc:2,write:2};let r=Math.random()*kinds.reduce((n,k)=>n+w[k],0),k=kinds.find(k=>(r-=w[k])<0);
-  const it=pool.filter(i=>S.prac.ids?.length||i.kind===k).sort((a,b)=>score(a)-score(b))[0];
-  const where=`<span class="chips">${Object.entries(KINDS).filter(([k])=>k!=='calc'||LAB.length).map(([k,t])=>`<button data-f="${k}" aria-pressed="${!S.prac.ids&&S.prac.f===k}">${t}</button>`).join('')}</span>${TK.length>1?`<span class="chips"><button data-r="" aria-pressed="${!S.prac.tr}">Both parts</button>${TK.map(t=>`<button data-r="${t}" aria-pressed="${S.prac.tr===t}">${TRACKS[t]}</button>`).join('')}</span>`:''}`;
-  const wire=()=>{$$('[data-f]').forEach(b=>b.onclick=()=>{S.prac={...S.prac,f:b.dataset.f,ids:null};save();practice()});$$('[data-r]').forEach(b=>b.onclick=()=>{S.prac={...S.prac,tr:b.dataset.r,ids:null};save();practice()})};
+  const it=q.find(i=>i.id===want)||pool.filter(i=>S.prac.ids?.length||i.kind===k).sort((a,b)=>score(a)-score(b))[0];
+  const where=`<span class="chips">${Object.entries(KINDS).filter(([k])=>k!=='calc'||LAB.length).map(([k,t])=>`<button data-f="${k}" aria-pressed="${!S.prac.ids&&S.prac.f===k}">${t}</button>`).join('')}</span>${TK.length>1?`<span class="chips"><button data-r="" aria-pressed="${!S.prac.tr}">Both parts</button>${TK.map(t=>`<button data-r="${t}" aria-pressed="${S.prac.tr===t}">${TRACKS[t]}</button>`).join('')}</span>`:''}${S.prac.f==='write'&&!S.prac.ids&&q.length>1?`<select id="pick" aria-label="Choose a question">${q.map(i=>`<option value="${i.id}"${i===it?' selected':''}>${esc(i.x.title)}</option>`).join('')}</select>`:''}`;
+  const wire=()=>{if($('#pick'))$('#pick').onchange=e=>practice(e.target.value);$$('[data-f]').forEach(b=>b.onclick=()=>{S.prac={...S.prac,f:b.dataset.f,ids:null};save();practice()});$$('[data-r]').forEach(b=>b.onclick=()=>{S.prac={...S.prac,tr:b.dataset.r,ids:null};save();practice()})};
   if(!it){screen({where,ask:S.prac.f==='miss'?'No mistakes to fix.':'Nothing here yet.'});$('#stage').className='stage solo';$('#left').innerHTML='<div class="txt">Finish a few steps in Learn, or pick another kind above. Steps you miss come back here first.</div>';wire();go('Back to Learn',()=>tab('learn'));return}
   lastP=it.id;const next=()=>{if(S.prac.ids){S.prac.ids=S.prac.ids.filter(x=>x!==it.id);if(!S.prac.ids.length){S.prac.ids=null;save();return tab('learn')}save()}practice()};next.label='Next';const done=ok=>{grade(it.id,ok);save()};
   if(it.kind==='step'){const qs=it.x.beats.map((b,i)=>i).filter(i=>isQ(it.x.beats[i]));beat(it.x,qs[Math.max(0,qs.length-1-Math.floor(Math.random()**2*qs.length))],where,null,done,next)}
@@ -218,7 +218,7 @@ function write(e,where,done,next){
   $('#left').innerHTML=`<div class="txt"><p>${e.html||esc(e.prompt)}</p>${e.pre||''}${e.fig?asFig(e.fig).draw({}):''}</div>`;const id='d:'+e.id;
   $('#right').innerHTML=`<textarea id="ans" class="${e.code?'mono':''}" spellcheck="false" aria-label="Your answer" placeholder="${e.code?'Write the code here, or on paper':'Write here, or on paper'}"></textarea>`;const a=$('#ans');a.value=S.drills[id]||'';a.oninput=()=>{S.drills[id]=a.value;save()};
   say(e.hint?esc(e.hint):'Write first, then compare.',true);
-  go('Compare',()=>{X.open=true;const mine=a.value;delete S.drills[id];
+  go('Compare',()=>{X.open=true;if(e.code)$('#stage').className='stage model';const mine=a.value;delete S.drills[id];
     if(e.code&&mine.trim()){const miss=lineDiff(e.code,mine),n=e.code.split('\n').filter(l=>l.trim()&&!l.trim().startsWith('--')).length,hi=e.code.split('\n').map((l,k)=>miss.includes(l)?k+1:0).filter(Boolean);
       $('#left').innerHTML=`<p class="cap">Yours</p><pre class="code">${esc(mine)}</pre>`;$('#right').innerHTML=`<p class="cap">Model${miss.length?', shaded lines are missing or different in yours':''}</p>${code(e.code,{hi})}`;
       done(!miss.length);say(miss.length?`<strong>${n-miss.length} of ${n} lines match.</strong>`:'<strong class="g">✓ Every line matches.</strong>');return go('Next',next)}

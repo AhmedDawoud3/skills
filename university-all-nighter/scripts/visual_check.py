@@ -56,7 +56,7 @@ def worker(n):
               bad:/\\bundefined\\b/.test(document.querySelector('#v').innerText)||[...document.querySelectorAll('svg text')].some(t=>/\\bNaN\\b/.test(t.textContent)),math:document.querySelectorAll('[data-mjx-error]').length,
               dim:[...document.querySelectorAll('#v button,#stage .txt,#say,#ask')].find(e=>{const L=c=>{const[r,g,b]=c.match(/[\\d.]+/g).map(v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4);return.2126*r+.7152*g+.0722*b};
                 if(!e.textContent.trim()||!e.offsetParent)return 0;let b=e,c;while(b&&/^(transparent|rgba\\(.*, 0\\))$/.test(c=getComputedStyle(b).backgroundColor))b=b.parentElement;const x=L(getComputedStyle(e).color),y=L(b?c:'rgb(255,255,255)');return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)<4.4})?.textContent,
-              cut:[...document.querySelectorAll('#stage .code,#stage .tbl')].some(e=>e.scrollWidth>e.clientWidth+2),
+              cut:[...document.querySelectorAll('#v .code,#stage .tbl')].some(e=>e.scrollWidth>e.clientWidth+2),
               lab:[...document.querySelectorAll('#stage svg.fig')].flatMap(v=>{const o=v.getBoundingClientRect(),t=[...v.querySelectorAll('text')].filter(e=>e.textContent.trim()).map(e=>[e.textContent,e.getBoundingClientRect()]),r=[];
                 t.forEach(([n,q],i)=>{if(q.left<o.left-3||q.right>o.right+3||q.top<o.top-5||q.bottom>o.bottom+5)r.push('"'+n+'" leaves the figure');
                   t.slice(i+1).forEach(([m,z])=>{if(Math.min(q.right,z.right)-Math.max(q.left,z.left)>3&&Math.min(q.bottom,z.bottom)-Math.max(q.top,z.top)>7)r.push('"'+n+'" touches "'+m+'"')})});return r})})""")
@@ -64,6 +64,7 @@ def worker(n):
             if r["bad"]: problems.append(f"{name}: shows NaN or undefined")
             if r["dim"]: problems.append(f"{name}: hard to read, {r['dim'].strip()[:40]!r} has too little contrast")
             if r["math"]: problems.append(f"{name}: broken formula")
+            if r["cut"] and name.startswith(("tab", "written", "mock")): problems.append(f"{name}: code cut off at the edge")
             return r
 
         def fit(at, name):
@@ -78,6 +79,11 @@ def worker(n):
                 pg.wait_for_timeout(200); look("tab " + t); pg.screenshot(path=str(shots / f"tab-{t}.png"), full_page=t != "cheat")
             for i in range(12):
                 pg.evaluate("tab('practice')"); look(f"practice card {i + 1}")
+            pg.evaluate("S.prac={f:'write',tr:'',ids:null};tab('practice')")
+            for x in pg.evaluate("[...document.querySelectorAll('#pick option')].map(o=>o.value)"):  # every written drill, before and after Compare
+                pg.select_option("#pick", x); look(f"written {x}")
+                if pg.evaluate("document.querySelector('#pick').value") != x: problems.append(f"written {x}: the picker did not open it")
+                if pg.evaluate("x=>!ESSAYS.find(e=>'dr:'+e.id===x).lines", x): pg.click("#go"); look(f"written {x} model answer")
             for x in pg.evaluate("MOCK.map(x=>x.id)"):
                 for ph in ("sit", "mark"):
                     pg.evaluate("([x,ph])=>{mSel=x;mst(x).phase=ph;tab('mock')}", [x, ph]); look(f"mock {x} {ph}")
