@@ -19,6 +19,7 @@ Most courses mix types. Take what the exam rewards and leave the rest out.
 - The path for each design: the exam's figure beside the key lines with gaps, the same lines again as whole-line gaps, then `write` for the whole code.
 - Compile every slide's code with the course's own tool and version. Names can clash with the tool's own parts, and some slide code is only for simulation. Tell the student which ones fail, and keep the slide's version for a paper exam.
 - Teach the frame once (library, entity, architecture), then only what changes from design to design.
+- "Discuss with diagrams" questions: five to seven points that are both the answer and the checklist, one drawing. The path: `learn`, `sketch`, a `gaps` screen for the keywords, `write`. Give them their own track, so that theory and codes can be done apart.
 - Practise in the medium of the exam. Written by hand: `paper:1`, and no screen asks for typing. On a computer: typed, see below.
 
 ## Lab exam on a computer

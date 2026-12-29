@@ -88,6 +88,9 @@ pre{overflow-x:auto;max-width:100%;font-family:var(--mono)}
 .stage.mid{align-items:center}.stage.mid .txt{font-size:22px}
 .field:has(.sheet){padding-block:10px;margin-top:8px}.sheet .code{margin:0;padding:10px 18px}.sheet .cols{columns:2;column-gap:26px;font-size:var(--fs);line-height:1.28}.sheet .ln{white-space:pre-wrap;break-inside:avoid}.sheet .cols .ln{padding-left:calc(8px + 9ch);text-indent:-9ch}.sheet .nil{line-height:.6}
 .ln[role]:hover{background:var(--quiet)}.ln[aria-pressed=true]{background:var(--tint);box-shadow:inset 4px 0 0 var(--ink)}
+.pts{list-style:none;margin:0;padding:0;font-size:17px;line-height:1.35}.pt{padding:6px 12px;border-radius:6px;border-bottom:1px solid var(--line)}
+.pt[role]{cursor:pointer}.pt[role]:hover{background:var(--quiet)}.pt[aria-pressed=true]{background:var(--tint);box-shadow:inset 4px 0 0 var(--ink)}
+.stage.essay{align-items:center}.essay svg{display:block;margin:0 auto 6px;max-width:100%}
 .code .ln:has(.fix){white-space:pre-wrap}.fix{font-style:normal;font-weight:700;color:var(--ok)}
 .fill{font-size:20px;line-height:2.1;margin:0;max-width:62ch;white-space:pre-line}
 .nums{display:grid;grid-template-columns:max-content 150px max-content;gap:12px 14px;align-items:center}

@@ -40,7 +40,8 @@ M.push({lec:'Lec 3',title:'State machines',track:'new',steps:[
   beats:[
    {ask:'Slide the temperature. Where is it fully [warm]?',free:'x',o:['25 °C','20 °C','35 °C'],keep:1,x:'The peak is at 25 °C, so membership in [warm] is 1 there.',then:{x:25}},
    {ask:'At 20 °C, how [warm] is it?',s:{x:15},num:[['Membership in warm',.5]],x:'(20 − 15) / (25 − 15) = 5 / 10 = 0.5',then:{x:20}}]},
- {id:'reg1',t:'The state register, from memory',lec:'State register with a synchronous reset: at the rising edge the state becomes locked when rst is 1, otherwise nx_state.',beats:[{ask:'Now the whole process from memory.',write:'reg'}]}
+ {id:'reg1',t:'The state register, from memory',lec:'State register with a synchronous reset: at the rising edge the state becomes locked when rst is 1, otherwise nx_state.',beats:[{ask:'Now the whole process from memory.',write:'reg'}]},
+ {id:'essay1',t:'An essay with a drawing',lec:'Two states, locked and opened. card leads to opened, shut leads back to locked.',beats:[{ask:'This is the whole answer. Read it once.',learn:'lockfsm'},{ask:'Now draw it from memory.',sketch:'lockfsm'},{ask:'Write the full answer.',write:'lockfsm'}]}
 ]},{lec:'Lec 1',title:'Convolution',track:'old',steps:[
  {id:'conv1',t:'A filter slides over the input',
   lec:'A 3x3 filter moves over a 5x5 input with stride 2. It stops at 2 positions across and 2 down, so the output is 2x2. (N - F) / S + 1 = (5 - 3) / 2 + 1 = 2.',
@@ -56,6 +57,7 @@ M.push({lec:'Lec 3',title:'State machines',track:'new',steps:[
 
 LAB.push({id:'conv',t:'Output size of a convolution',track:'old',make(){let N,F,S,P;do{N=pick1([28,32,56,64]);F=pick1([3,5,7]);S=pick1([1,2]);P=pick1([0,1,2])}while((N-F+2*P)%S);const W=(N-F+2*P)/S+1;
   return{p:`Input <b>${N} x ${N}</b>, filter <b>${F} x ${F}</b>, stride <b>${S}</b>, padding <b>${P}</b>.`,f:[['Output width',W]],sol:`(N − F + 2P) / S + 1 = (${N} − ${F} + ${2*P}) / ${S} + 1 = <b>${W}</b>`}}});
+ESSAYS.push({id:'lockfsm',track:'new',title:'The door lock as a machine',prompt:'Describe the machine and draw it.',points:['Two states: locked and opened','card leads to opened, shut leads back to locked'],sketch:svg(600,120,'Door lock',box(40,30,160,60,'locked')+arrow('M200 60H394')+box(400,30,160,60,'opened')),parts:['Two boxes with names','Arrow from locked to opened'],model:'<p>Two states, locked and opened.</p>'});
 ESSAYS.push({id:'mealy',track:'new',title:'What is a Mealy machine?',prompt:'Define it and say how it differs from a Moore machine.',points:['Output depends on the present state and the input','A Moore output depends on the state only'],model:'<p>In a Mealy machine the output depends on the present state and the current input. In a Moore machine it depends on the present state only.</p>'},
  {id:'reg',track:'new',title:'State register of the door lock',prompt:'Write the process only. The reset is synchronous.',code:"PROCESS (clk)\nBEGIN\n  IF rising_edge(clk) THEN\n    IF rst = '1' THEN\n      state <= locked;\n    ELSE\n      state <= nx_state;\n    END IF;\n  END IF;\nEND PROCESS;"});
 MOCK.push({id:'m1',title:'Short sample paper',mins:10,track:'new',desc:'Two questions in the format of a real paper.',qs:[
