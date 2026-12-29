@@ -35,6 +35,7 @@ Personal, self-improving engineering playbook. Canonical copy: `D:\Project\skill
 | ML / Deep Learning & Vision | `profiles/ml-vision.md` | PyTorch, vision transformers, training/eval pipelines, experiments |
 | Backend Web / API | `profiles/backend-api.md` | FastAPI, HTTP APIs, OpenAPI schema export, cloud/secret boundaries |
 | Frontend React / TS | `profiles/frontend-react.md` | React, Vite, strict TypeScript, Tailwind v4, Base UI, shadcn, Biome |
+| Rust | `profiles/rust.md` | Any Rust project, especially Windows desktop tools |
 
 *(Create a new file under `profiles/` only when a genuinely new recurring stack emerges across projects.)*
 
