@@ -15,7 +15,8 @@ Most courses mix types. Take what the exam rewards and leave the rest out.
 
 ## Code courses
 
-- The path for each design: read it beside its figure, put its lines in order, fill the gaps, write it from memory.
+- Ask first whether the student wants theory at all. If the marks they are after are for writing code, every screen shows code or asks for code: no questions about the lesson's own wording ("which two jobs does this branch do?"), no definitions, no counting of parts. A rule goes into the one line after the answer.
+- The path for each design: the exam's figure beside the key lines with gaps, the same lines again as whole-line gaps, then `write` for the whole code.
 - Compile every slide's code with the course's own tool and version. Names can clash with the tool's own parts, and some slide code is only for simulation. Tell the student which ones fail, and keep the slide's version for a paper exam.
 - Teach the frame once (library, entity, architecture), then only what changes from design to design.
 

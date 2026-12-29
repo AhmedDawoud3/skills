@@ -57,6 +57,7 @@ Averages from reviews, mostly of short lab studies. Good bets, not guarantees.
 
 ## 6. Questions
 
+- Every question must be one the exam could ask, or a piece of its answer. A question about how the lesson is put together is neither.
 - Ask what this professor asks: idea, why, compare, a small calculation, a code line. Not years, totals or error rates.
 - Options have the same length and shape. Wrong ones come from neighbouring slides and from real mistakes.
 - Two or three options are fine when only two or three are plausible.

@@ -42,6 +42,7 @@ One kind of question per screen, or none:
 | `num:[['Label', 0.5]]` | Type numbers. Fractions work, tolerance 1% or 0.01, or a third value |
 | `order:[lines], dis:[extra]` | Put lines in order. `text:1` for sentences |
 | `rec:'model answer'` | Answer from memory, then compare |
+| `write:'drill id'` | Write the whole code of that `ESSAYS` code drill, with its question and `fig`, then compare line by line |
 
 Steps from the first engine, `{id, t, b, hook, q}` with `STEPFIG[id]`, still work. They become a text screen and a question.
 
@@ -82,7 +83,7 @@ Any drawn element becomes tappable with `data-tap="k"` (flips `F.k`), `data-set=
 ```js
 LAB.push({id, t:'Title', track, make(){ return {p:'Question with numbers', f:[['Label', value]], sol:'Full working', fig} }});
 ESSAYS.push({id, track, title, prompt, points:[...], model:'<p>...</p>'});         // written answer
-ESSAYS.push({id, track, title, prompt, hint, code:`...`});                          // code from memory, compared line by line
+ESSAYS.push({id, track, title, prompt, hint, code:`...`});                          // code from memory, compared line by line. `fig` is the figure the exam gives
 ESSAYS.push({id, track, title, prompt, lines:[...], dis:[...]});                    // lines in order
 MOCK.push({id, track, title, mins, desc, qs:[{type, marks, q, rub:[['Point', 2]], model, fig}, MCQB(...), MATCHB(...), TFB(...)]});
 CHEAT.push(['Heading', '<p>...</p>', 'new']);

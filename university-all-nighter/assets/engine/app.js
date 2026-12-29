@@ -16,7 +16,7 @@ function norm(s,m){
   return{...s,fig:f,lec:strip(s.b),beats:[{ask:esc(s.t),...b,hook:s.hook,hookId:s.id},q.k==='mcq'?{ask:esc(q.p),o:q.o.map(esc),x:esc(q.x||''),fig:null}:{ask:esc(q.p||s.t),rec:q.a||'',fig:null}]};
 }
 const ALL=M.flatMap(m=>m.steps.map(s=>({...norm(s,m),mod:m,track:trackOf(m)}))),byId=Object.fromEntries(ALL.map(s=>[s.id,s]));
-const isQ=b=>b.o||b.gaps||b.num||b.order||b.rec!==undefined;
+const isQ=b=>b.o||b.gaps||b.num||b.order||b.write||b.rec!==undefined;
 
 /* ---------- progress: this browser, plus the account when the page runs on claude.ai ---------- */
 const KEY='trainer-'+COURSE.key,blank=()=>({done:{},cards:{},t:[],drills:{},mock:{},cur:null,prac:{f:'mixed',tr:''},stuck:{},qs:[],u:0});
@@ -79,6 +79,7 @@ const verdict=(ok,h)=>say((ok?'<strong class="g">✓ Right.</strong> ':'<strong>
 
 /* plays beat i of a step. done(ok) is called once when a question is answered; next() on Continue */
 function beat(step,i,where,segs,done,next){
+  if(step.beats[i].write)return write({...ESSAYS.find(e=>e.id===step.beats[i].write),title:step.beats[i].ask},where,done,next,segs);
   const b=step.beats[i],src=b.fig===undefined?step.fig:b.fig,fig=asFig(src);if(fig)fig.src=src;
   const col=step.c||{},ck=Object.keys(col).sort((x,y)=>y.length-x.length);
   const tint=t=>String(t??'').replace(/\[([^\]\[]+)\]/g,(m,k)=>col[k]?`<b class="t${CK[col[k]]}">${k}</b>`:m);
@@ -212,9 +213,9 @@ function practice(want){
   wire();scrollTo(0,0);
 }
 const lineDiff=(want,got)=>{const n=s=>flat(s).replace(/;/g,'');const g=n(got);return want.split('\n').filter(l=>l.trim()&&!l.trim().startsWith('--')).filter(l=>!g.includes(n(l)))};
-function write(e,where,done,next){
+function write(e,where,done,next,segs){
   if(e.lines)return beat({t:e.title,lec:e.lines.join('\n'),beats:[{ask:esc(e.prompt||e.title),order:e.lines,dis:e.dis,text:e.text}]},0,where,null,done,next);
-  screen({where,ask:esc(e.title),lec:strip(e.model)||e.code,title:e.title,open:false});$('#stage').className='stage even';X.side='left';
+  screen({where,segs,ask:esc(e.title),lec:strip(e.model)||e.code,title:e.title,open:false});$('#stage').className='stage even';X.side='left';
   $('#left').innerHTML=`<div class="txt"><p>${e.html||esc(e.prompt)}</p>${e.pre||''}${e.fig?asFig(e.fig).draw({}):''}</div>`;const id='d:'+e.id;
   $('#right').innerHTML=`<textarea id="ans" class="${e.code?'mono':''}" spellcheck="false" aria-label="Your answer" placeholder="${e.code?'Write the code here, or on paper':'Write here, or on paper'}"></textarea>`;const a=$('#ans');a.value=S.drills[id]||'';a.oninput=()=>{S.drills[id]=a.value;save()};
   say(e.hint?esc(e.hint):'Write first, then compare.',true);

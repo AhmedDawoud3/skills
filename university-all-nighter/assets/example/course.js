@@ -39,7 +39,8 @@ M.push({lec:'Lec 3',title:'State machines',track:'new',steps:[
      f:[{fn:warm,c:2,fill:1,l:'warm',lx:25},{fn:hot,c:1,l:'hot',lx:37}],v:[{x:F.x}],p:[{x:F.x,y:warm(F.x),c:2,l:f3(warm(F.x)),dx:-42},{x:F.x,y:hot(F.x),c:1,l:f3(hot(F.x)),dx:26,dy:14}]})}},
   beats:[
    {ask:'Slide the temperature. Where is it fully [warm]?',free:'x',o:['25 °C','20 °C','35 °C'],keep:1,x:'The peak is at 25 °C, so membership in [warm] is 1 there.',then:{x:25}},
-   {ask:'At 20 °C, how [warm] is it?',s:{x:15},num:[['Membership in warm',.5]],x:'(20 − 15) / (25 − 15) = 5 / 10 = 0.5',then:{x:20}}]}
+   {ask:'At 20 °C, how [warm] is it?',s:{x:15},num:[['Membership in warm',.5]],x:'(20 − 15) / (25 − 15) = 5 / 10 = 0.5',then:{x:20}}]},
+ {id:'reg1',t:'The state register, from memory',lec:'State register with a synchronous reset: at the rising edge the state becomes locked when rst is 1, otherwise nx_state.',beats:[{ask:'Now the whole process from memory.',write:'reg'}]}
 ]},{lec:'Lec 1',title:'Convolution',track:'old',steps:[
  {id:'conv1',t:'A filter slides over the input',
   lec:'A 3x3 filter moves over a 5x5 input with stride 2. It stops at 2 positions across and 2 down, so the output is 2x2. (N - F) / S + 1 = (5 - 3) / 2 + 1 = 2.',
