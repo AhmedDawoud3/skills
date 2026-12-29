@@ -32,7 +32,7 @@ JOBS = 5  # browsers side by side; each one takes a share of the screens
 only = [x for x in a.only.split(",") if x]
 ANSWER = """async([id,i,ok])=>{const b=byId[id].beats[i],q=s=>document.querySelector(s),opt=q('#opts [data-k="'+(ok?0:1)+'"]');if(!isQ(b))return '';
   if(opt)opt.click();
-  else if(b.gaps||b.num){document.querySelectorAll('#right input').forEach((x,k)=>x.value=!ok?'98765':b.gaps?x.dataset.a.split('|')[0]:b.num[k][1]);q('#go').click()}
+  else if(b.num||b.gaps&&!COURSE.paper){document.querySelectorAll('#right input').forEach((x,k)=>x.value=!ok?'98765':b.gaps?x.dataset.a.split('|')[0]:b.num[k][1]);q('#go').click()}
   else if(b.order){if(!ok)return '';for(const t of b.order)[...document.querySelectorAll('#bank button')].find(x=>x.textContent===t.trim()).click();q('#go').click()}
   else{q('#go').click();return 'recall'}
   await new Promise(r=>setTimeout(r,60));return q('#say').innerText}"""
@@ -47,7 +47,7 @@ def worker(n):
         pg.on("console", lambda m: problems.append(f"console: {m.text}") if m.type == "error" and "favicon" not in (m.location or {}).get("url", "") else None)
         pg.add_init_script("{const t=window.setTimeout;window.setTimeout=(f,ms,...x)=>t(f,Math.min(ms||0,15),...x)}")  # animations finish at once
         pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/{page_file.name}")
-        pg.wait_for_function("document.querySelector('#v').childElementCount>0")
+        pg.wait_for_function("document.querySelector('#v').childElementCount>0", timeout=5000)
         pg.evaluate("document.fonts.ready")
         pg.wait_for_timeout(500)
 

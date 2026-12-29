@@ -67,6 +67,7 @@ I.forEach(x=>console.log('ok   '+x));W.forEach(x=>console.log('warn '+x));F.forE
 if(F.length&&!draft){console.log(`\n${F.length} problem(s), nothing written.`);process.exit(1)}
 
 const script=[kit,...content.map(([f,s])=>`/* ============ ${f} ============ */\n${s}`),read(path.join(eng,'app.js'))].join('\n').replace(/<\/script/gi,'<\\/script').replace(/<!--/g,'<\\!--');
+try{new vm.Script(script)}catch(e){console.log('FAIL the page script does not parse: '+e.message);process.exit(1)}
 const at=s=>esc(s).replace(/"/g,'&quot;'),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const fill={title:at(COURSE.title),about:at(COURSE.about),style:read(path.join(eng,'style.css')),script,math:content.some(c=>c[1].includes('eq tex'))?'\n<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>':''};
 const out=outArg||path.join(dir,'..',COURSE.key+'-trainer.html');

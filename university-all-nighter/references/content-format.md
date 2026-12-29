@@ -10,6 +10,8 @@ Object.assign(COURSE, {title:'FPGA final', key:'fpga-final', lang:'vhdl',   // l
 M.push({lec:'Lec 3', title:'State machines', track:'new', steps:[ ... ]});
 ```
 
+`paper:1` in `COURSE` is for a handwritten exam: gaps become numbered blanks, whole codes and mocks lose their boxes, and the student writes on paper, checks, and taps what was missed.
+
 `key` names the saved progress. Never change it, or any step `id`, after hand-over.
 
 ## 1. A step

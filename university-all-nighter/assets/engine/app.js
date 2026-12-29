@@ -4,6 +4,7 @@ const TRACKS=COURSE.tracks,TK=Object.keys(TRACKS),trackOf=x=>x.track||TK[0];
 const strip=h=>String(h||'').replace(/<[^>]+>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 if(COURSE.lang)LANG=COURSE.lang;
+const PAPER=!!COURSE.paper; // a handwritten exam: no boxes to type in. The student writes on paper, checks, and taps what was missed
 
 /* ---------- steps: content written for the first engine {b, q, hook} becomes two screens ---------- */
 function split(b){ // short part first, the rest behind "More"
@@ -115,7 +116,7 @@ function beat(step,i,where,segs,done,next){
   if(!L.innerHTML)L.parentElement.hidden=true;X.side=own||b.order?'left':'right';
 
   const bare=!fig&&!own&&!text&&!b.pre&&!b.order; // nothing to look at: the answers or a writing area take the space
-  if(bare){L.parentElement.hidden=false;if(o)L.append($('#opts'));else if(b.rec!==undefined)L.innerHTML='<textarea id="ans" aria-label="Your answer" placeholder="Write it here, on paper, or say it out loud"></textarea>'}
+  if(bare){L.parentElement.hidden=false;if(o)L.append($('#opts'));else if(b.rec!==undefined&&!PAPER)L.innerHTML='<textarea id="ans" aria-label="Your answer" placeholder="Write it here, on paper, or say it out loud"></textarea>'}
   const finish=(ok,h)=>{answered=true;X.open=true;done?.(ok);
     const ps=[].concat(b.then??[]);if(b.unlock)free=new Set(b.unlock.split(' '));
     if(fig&&!own)ps.length?ps.forEach((p,k)=>setTimeout(()=>{if(L.isConnected){apply(F,p);draw()}},k*(b.ms||650))):draw();
@@ -126,6 +127,9 @@ function beat(step,i,where,segs,done,next){
     $('#opts').innerHTML=order.map((x,k)=>`<button data-k="${x.k}" data-key="${digits?strip(x.t):k+1}"><span>${x.t}</span>${digits?'':` <kbd>${k+1}</kbd>`}</button>`).join('');
     say(b.hint?tint(b.hint):`Pick one, or press ${digits?order.map(x=>strip(x.t)).join(' or '):o.length>2?'1 to '+o.length:'1 or 2'}.`,true);
     $('#opts').onclick=e=>{const q=e.target.closest('button');if(!q||answered)return;const ok=q.dataset.k==='0';$$('#opts button').forEach(z=>{z.disabled=true;z.classList.toggle('ok',z.dataset.k==='0');z.classList.toggle('mine',z===q)});finish(ok,b.x)}}
+  else if(b.gaps&&PAPER){const f=$$('.blank',R);say('Write the missing parts on paper, by number. '+tint(b.hint||''),true);
+    go('Check',()=>{answered=X.open=true;f.forEach((q,k)=>{q.innerHTML=`<small>${k+1}</small> ${esc(q.dataset.a.split('|')[0])}`;q.classList.add('ok')});
+      if(fig&&b.then){apply(F,b.then);draw()}if(b.hook)R.insertAdjacentHTML('beforeend',text);if(b.more)moreLink(b.more,tint);tapMissed(f,'part',tint(b.x),done,next)})}
   else if(b.gaps||b.num){const f=$$('input',R);say(b.hint?tint(b.hint):b.num?'Fractions like 3/8 are fine.':'Type what is missing. Enter moves to the next one.',true);
     f.forEach((q,k)=>q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();(answered||!f[k+1]?$('#go'):f[k+1])[answered||!f[k+1]?'click':'focus']()}});f[0].focus({preventScroll:true});
     go('Check',()=>{const n=b.gaps?markGaps(f):markNum(f,b.num);finish(n===f.length,(n===f.length?'':`${n} of ${f.length}. `)+(b.x||(n===f.length?'You can write this one.':'The missing parts are shown in green.')))},false)}
@@ -135,12 +139,17 @@ function beat(step,i,where,segs,done,next){
       $('#opts').onclick=e=>{const q=e.target.closest('button');if(!q||answered)return;answered=true;done?.(q.dataset.key==='1');$('#opts').innerHTML='';next()}},false)}
   else{if(b.hint)say(tint(b.hint),true);go(next?.label||'Continue',next)}
 }
+/* paper: the answer is on screen, the student taps every part that is not on the paper. Nothing tapped counts as right */
+function tapMissed(els,what,x,done,next){
+  const n=()=>els.filter(e=>e.getAttribute('aria-pressed')==='true').length,upd=first=>{const k=n();say(`<strong>${k?k+' missed.':`Tap every ${what} you missed.`}</strong> ${x||''}`);go(k?'Continue':'I had it all',()=>{done?.(!n());next()},first)};
+  els.forEach(e=>{e.setAttribute('role','button');e.tabIndex=0;e.setAttribute('aria-pressed','false');const t=()=>{e.setAttribute('aria-pressed',e.getAttribute('aria-pressed')!=='true');upd(false)};
+    e.onclick=t;e.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();v.stopPropagation();t()}}});upd(true)}
 function moreLink(h,tint){const a=$('#alt');a.textContent='More';a.hidden=false;a.onclick=()=>{a.hidden=true;$('#stage').insertAdjacentHTML('beforeend',`<div class="txt" style="grid-column:1/-1">${tint(h)}</div>`)}}
 
 /* ---------- answers you type ---------- */
 function gapsHTML(b,col){const g=[];const t=b.gaps.replace(/\{\{(.+?)\}\}/g,(_,a)=>{g.push(a);return'\u0001'+(g.length-1)+'\u0002'});
   const h=b.plain?`<p class="fill">${esc(t)}</p>`:code(t,{c:col});
-  return(b.cap?`<p class="cap">${b.cap}</p>`:'')+h.replace(/\u0001(\d+)\u0002/g,(_,k)=>`<input class="gap" data-a="${esc(g[k]).replace(/"/g,'&quot;')}" style="width:${Math.max(4,Math.max(...g[k].split('|').map(x=>x.length))+2.5)}ch" aria-label="Gap ${+k+1}" autocomplete="off" autocapitalize="off" spellcheck="false">`)}
+  return(b.cap?`<p class="cap">${b.cap}</p>`:'')+h.replace(/\u0001(\d+)\u0002/g,(_,k)=>PAPER?`<span class="gap blank" data-a="${esc(g[k]).replace(/"/g,'&quot;')}" style="min-width:${Math.max(5,g[k].split('|')[0].length+3)}ch"><small>${+k+1}</small></span>`:`<input class="gap" data-a="${esc(g[k]).replace(/"/g,'&quot;')}" style="width:${Math.max(4,Math.max(...g[k].split('|').map(x=>x.length))+2.5)}ch" aria-label="Gap ${+k+1}" autocomplete="off" autocapitalize="off" spellcheck="false">`)}
 const flat=s=>String(s).toLowerCase().replace(/["“”]/g,"'").replace(/\s+/g,'').replace(/;$/,'');
 function markGaps(f){let n=0;f.forEach(q=>{const a=q.dataset.a.split('|'),ok=a.some(x=>flat(x)===flat(q.value));n+=ok;q.readOnly=true;q.classList.add(ok?'ok':'no');if(!ok)q.insertAdjacentHTML('afterend',` <i class="fix">${esc(a[0])}</i>`)});return n}
 const num=s=>{s=String(s).trim().replace(/,/g,'.').replace(/%$/,'');const m=s.match(/^(-?[\d.]+)\s*\/\s*([\d.]+)$/);return s===''?NaN:m?m[1]/m[2]:Number(s)};
@@ -213,11 +222,20 @@ function practice(want){
   wire();scrollTo(0,0);
 }
 const lineDiff=(want,got)=>{const n=s=>flat(s).replace(/;/g,'');const g=n(got);return want.split('\n').filter(l=>l.trim()&&!l.trim().startsWith('--')).filter(l=>!g.includes(n(l)))};
+/* paper: the question alone, then the whole model beside the student's sheet, in two columns so that nothing scrolls */
+function writePaper(e,done,next){
+  const fg=e.fig?asFig(e.fig).draw({}):'';$('#stage').className='stage '+(fg?'even mid':'solo');X.side='left';
+  $('#left').innerHTML=`<div class="txt"><p>${e.html||esc(e.prompt)}</p>${e.pre||''}</div>`;$('#right').innerHTML=fg;
+  say('Write it on paper, then check.',true);if(e.hint){const a=$('#alt');a.textContent='Hint';a.hidden=false;a.onclick=()=>{a.hidden=true;say(esc(e.hint),true)}}
+  go('Check',()=>{X.open=true;$('#alt').hidden=true;$('#ask').textContent='Compare with your paper, line by line.';$('#stage').className='stage solo sheet';$('#right').innerHTML='';
+    $('#left').innerHTML=code(e.code);const l=$$('.ln',$('#left'));const pr=$('.code',$('#left'));if(l.length>18){pr.classList.add('cols');pr.style.setProperty('--fs',Math.max(14,Math.min(17,455/(Math.ceil(l.length/2)*1.28),495/(Math.max(...e.code.split('\n').map(t=>t.length))*.6))).toFixed(1)+'px')}l.forEach(q=>q.classList.toggle('nil',!q.textContent.trim()));
+    tapMissed(l.filter(q=>q.textContent.trim()),'line','',done,next);scrollTo(0,0)});
+}
 function write(e,where,done,next,segs){
   if(e.lines)return beat({t:e.title,lec:e.lines.join('\n'),beats:[{ask:esc(e.prompt||e.title),order:e.lines,dis:e.dis,text:e.text}]},0,where,null,done,next);
-  screen({where,segs,ask:esc(e.title),lec:strip(e.model)||e.code,title:e.title,open:false});$('#stage').className='stage even';X.side='left';
+  screen({where,segs,ask:esc(e.title),lec:strip(e.model)||e.code,title:e.title,open:false});if(PAPER&&e.code)return writePaper(e,done,next);$('#stage').className='stage even';X.side='left';
   $('#left').innerHTML=`<div class="txt"><p>${e.html||esc(e.prompt)}</p>${e.pre||''}${e.fig?asFig(e.fig).draw({}):''}</div>`;const id='d:'+e.id;
-  $('#right').innerHTML=`<textarea id="ans" class="${e.code?'mono':''}" spellcheck="false" aria-label="Your answer" placeholder="${e.code?'Write the code here, or on paper':'Write here, or on paper'}"></textarea>`;const a=$('#ans');a.value=S.drills[id]||'';a.oninput=()=>{S.drills[id]=a.value;save()};
+  $('#right').innerHTML=`<textarea id="ans" class="${e.code?'mono':''}" spellcheck="false" aria-label="Your answer" placeholder="${e.code?'Write the code here, or on paper':'Write here, or on paper'}"></textarea>`;const a=$('#ans');a.value=S.drills[id]||'';a.oninput=()=>{S.drills[id]=a.value;save()};if(PAPER){a.value='';a.hidden=true}
   say(e.hint?esc(e.hint):'Write first, then compare.',true);
   go('Compare',()=>{X.open=true;if(e.code)$('#stage').className='stage model';const mine=a.value;delete S.drills[id];
     if(e.code&&mine.trim()){const miss=lineDiff(e.code,mine),n=e.code.split('\n').filter(l=>l.trim()&&!l.trim().startsWith('--')).length,hi=e.code.split('\n').map((l,k)=>miss.includes(l)?k+1:0).filter(Boolean);
@@ -234,11 +252,11 @@ let mSel=null,mTick=null,mT=null;
 const mst=id=>S.mock[id]||(S.mock[id]={phase:'brief',ans:{},ticks:{},hist:[]}),total=e=>e.qs.reduce((n,q)=>n+q.marks,0),qsc=(q,i,st)=>f3(q.rub.reduce((n,r,j)=>n+(st.ticks[i+'-'+j]?r[1]:0),0)),msc=(e,st)=>+f3(e.qs.reduce((n,q,i)=>n+ +qsc(q,i,st),0));
 function mock(){
   clearInterval(mTick);X=null;const e=MOCK.find(x=>x.id===mSel);
-  if(!e){$('#v').innerHTML=`<div class="wrap page"><h1>Mock exam</h1><p class="small">${MOCK.length?'Real time, real marks. Answer on paper or here, then mark yourself against the rubric.':'No mock exam in this trainer yet.'}</p>${COURSE.prof?`<section class="prof"><h2>What this professor does</h2><ul>${COURSE.prof.map(l=>`<li>${l}</li>`).join('')}</ul></section>`:''}<div class="two">${MOCK.map(x=>{const st=mst(x.id),h=st.hist.map(z=>z.s);return`<section class="track"><h2>${x.title}</h2><div class="small">${x.qs.length} questions, ${total(x)} marks, ${x.mins} min${x.track?', '+TRACKS[x.track].toLowerCase():''}${h.length?'. Your scores: '+h.join(', '):''}</div><p>${x.desc||''}</p><button class="go" data-x="${x.id}">${st.phase==='sit'?'Continue':st.phase==='mark'?'Finish marking':h.length?'Take it again':'Open'}</button></section>`}).join('')}</div></div>`;
+  if(!e){$('#v').innerHTML=`<div class="wrap page"><h1>Mock exam</h1><p class="small">${MOCK.length?`Real time, real marks. Answer on paper${PAPER?'':' or here'}, then mark yourself against the rubric.`:'No mock exam in this trainer yet.'}</p>${COURSE.prof?`<section class="prof"><h2>What this professor does</h2><ul>${COURSE.prof.map(l=>`<li>${l}</li>`).join('')}</ul></section>`:''}<div class="two">${MOCK.map(x=>{const st=mst(x.id),h=st.hist.map(z=>z.s);return`<section class="track"><h2>${x.title}</h2><div class="small">${x.qs.length} questions, ${total(x)} marks, ${x.mins} min${x.track?', '+TRACKS[x.track].toLowerCase():''}${h.length?'. Your scores: '+h.join(', '):''}</div><p>${x.desc||''}</p><button class="go" data-x="${x.id}">${st.phase==='sit'?'Continue':st.phase==='mark'?'Finish marking':h.length?'Take it again':'Open'}</button></section>`}).join('')}</div></div>`;
     $$('[data-x]').forEach(b=>b.onclick=()=>{mSel=b.dataset.x;const st=mst(mSel);if(st.phase==='done'){st.phase='brief';st.ans={};st.ticks={}}mock();scrollTo(0,0)});return}
   const st=mst(e.id),head=(q,i)=>`<h3>Question ${i+1} <span>${q.type?q.type+', ':''}${q.marks} marks</span></h3>`;let h='';
   if(st.phase==='brief')h=`<h1>${e.title}</h1><p>${e.desc||''}</p><p>${e.qs.length} questions, ${total(e)} marks, ${e.mins} minutes. Get paper and a pen, and close your notes.</p><div class="row"><button class="go" id="mgo" style="margin:0">Start the timer</button><button class="link" id="mgo0">Without a timer</button><button class="link" id="mback">All mocks</button></div>`;
-  else if(st.phase==='sit')h=`<div class="sticky">${e.title}<span id="mtimer">${st.mins?'':'No timer'}</span></div>${e.qs.map((q,i)=>`<div class="mq">${head(q,i)}${q.mcq?`<p>${q.intro}</p>`+q.mcq.map((t,n)=>`<fieldset class="mcq"><legend>${n+1}. ${t[0]}</legend>${t[1].map((o,k)=>`<label><input type="radio" name="q${i}-${n}" data-q="${i}" data-n="${n}" value="${'abcd'[k]}" ${(st.ans[i]||{})[n]==='abcd'[k]?'checked':''}><span>${o}</span></label>`).join('')}</fieldset>`).join(''):`<div>${q.q}</div>${q.fig?asFig(q.fig).draw({}):''}<textarea data-i="${i}" aria-label="Answer to question ${i+1}" placeholder="Write here, or on paper" spellcheck="false">${esc(st.ans[i]||'')}</textarea>`}</div>`).join('')}<div class="row"><button class="go" id="mfin" style="margin:0">Finish and mark it</button><button class="link" id="mquit">Give up this attempt</button></div>`;
+  else if(st.phase==='sit')h=`<div class="sticky">${e.title}<span id="mtimer">${st.mins?'':'No timer'}</span></div>${e.qs.map((q,i)=>`<div class="mq">${head(q,i)}${q.mcq?`<p>${q.intro}</p>`+q.mcq.map((t,n)=>`<fieldset class="mcq"><legend>${n+1}. ${t[0]}</legend>${t[1].map((o,k)=>`<label><input type="radio" name="q${i}-${n}" data-q="${i}" data-n="${n}" value="${'abcd'[k]}" ${(st.ans[i]||{})[n]==='abcd'[k]?'checked':''}><span>${o}</span></label>`).join('')}</fieldset>`).join(''):`<div>${q.q}</div>${q.fig?asFig(q.fig).draw({}):''}${PAPER?'':`<textarea data-i="${i}" aria-label="Answer to question ${i+1}" placeholder="Write here, or on paper" spellcheck="false">${esc(st.ans[i]||'')}</textarea>`}`}</div>`).join('')}<div class="row"><button class="go" id="mfin" style="margin:0">Finish and mark it</button><button class="link" id="mquit">Give up this attempt</button></div>`;
   else if(st.phase==='mark')h=`<div class="sticky">Marking: ${e.title}<span><b id="ms">${msc(e,st)}</b> of ${total(e)}</span></div>${e.qs.map((q,i)=>`<div class="mq">${head(q,i)}<details class="more"><summary>Show the question</summary>${q.q}</details>${q.mcq?'':st.ans[i]?`<p class="cap">Yours</p><div class="yours">${esc(st.ans[i])}</div>`:''}<p class="cap">Tick what your answer earned</p><div class="checks">${q.rub.map((r,j)=>`<label><input type="checkbox" data-k="${i}-${j}" ${st.ticks[i+'-'+j]?'checked':''}><span>${esc(r[0])}</span><span class="mk">${f3(r[1])}</span></label>`).join('')}</div><p class="cap">Model answer</p><div>${q.model}</div></div>`).join('')}<div class="row"><button class="go" id="msave" style="margin:0">Save this score</button></div>`;
   else{const s=st.last,weak=e.qs.map((q,i)=>({i,q,f:qsc(q,i,st)/q.marks})).filter(x=>x.f<.7).sort((a,b)=>a.f-b.f);
     h=`<h1>${s} of ${total(e)}</h1><p>${weak.length?`Look again at ${weak.map(x=>`question ${x.i+1}${x.q.type?' ('+x.q.type+')':''}`).join(', ')}, then redo them on paper.`:'A strong paper. Try the next one.'}</p>${tb(['Question','Marks'],e.qs.map((q,i)=>[`${i+1}${q.type?', '+q.type:''}`,`${qsc(q,i,st)} of ${q.marks}`]))}<div class="row"><button class="go" id="mback" style="margin:0">All mocks</button><button class="link" id="mrev">See the marking again</button></div>`}

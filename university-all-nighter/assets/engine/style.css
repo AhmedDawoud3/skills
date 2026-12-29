@@ -82,6 +82,12 @@ pre{overflow-x:auto;max-width:100%;font-family:var(--mono)}
 .code:has(.gap){line-height:1.78}.gap:focus-visible{outline-offset:0}
 .gap{width:9ch;height:28px;padding:0 6px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);font:inherit;line-height:1}
 .ok.gap,.ok.num{border-color:var(--ok);color:var(--ok);font-weight:600}.no.gap,.no.num{border-style:dashed}
+/* paper: numbered blanks, then the answers. Tapped means missed */
+.blank{display:inline-block;width:auto;line-height:23px;vertical-align:middle}.blank small{color:var(--soft);font-size:13px;font-weight:400}
+.blank[role],.ln[role]{cursor:pointer}.blank[aria-pressed=true]{border-style:dashed;border-color:var(--ink);background:var(--tint);color:var(--ink)}
+.stage.mid{align-items:center}.stage.mid .txt{font-size:22px}
+.field:has(.sheet){padding-block:10px;margin-top:8px}.sheet .code{margin:0;padding:10px 18px}.sheet .cols{columns:2;column-gap:26px;font-size:var(--fs);line-height:1.28}.sheet .ln{white-space:pre-wrap;break-inside:avoid}.sheet .cols .ln{padding-left:calc(8px + 9ch);text-indent:-9ch}.sheet .nil{line-height:.6}
+.ln[role]:hover{background:var(--quiet)}.ln[aria-pressed=true]{background:var(--tint);box-shadow:inset 4px 0 0 var(--ink)}
 .code .ln:has(.fix){white-space:pre-wrap}.fix{font-style:normal;font-weight:700;color:var(--ok)}
 .fill{font-size:20px;line-height:2.1;margin:0;max-width:62ch;white-space:pre-line}
 .nums{display:grid;grid-template-columns:max-content 150px max-content;gap:12px 14px;align-items:center}
@@ -200,7 +206,7 @@ figure{margin:0}figcaption{font-size:17px;margin-top:8px;max-width:78ch}
 
 @media(max-width:820px){
  .wrap{padding-inline:16px}.top .wrap{flex-wrap:wrap;gap:0 12px;padding-block:6px}.top nav{order:3;flex:1 0 100%;justify-content:space-between}.top nav button{padding:0 4px}
- h1{font-size:25px}.stage,.stage.even,.stage.model,.two{grid-template-columns:minmax(0,1fr)}.cheat{columns:1}
+ .sheet .cols{columns:1;font-size:14px}h1{font-size:25px}.stage,.stage.even,.stage.model,.two{grid-template-columns:minmax(0,1fr)}.cheat{columns:1}
  .opts{flex:1 0 100%}.opts button{flex:1;min-width:0;padding:6px 10px}.opts.long{grid-template-columns:minmax(0,1fr)}.opts kbd{display:none}.say{flex-basis:100%}
  .code{font-size:14px;padding:12px}.lf{padding-left:34px}.lf.done::before{left:12px}.dg{min-width:460px}
 }
