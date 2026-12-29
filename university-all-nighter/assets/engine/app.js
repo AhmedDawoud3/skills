@@ -236,8 +236,8 @@ function write(e,where,done,next,segs){
   screen({where,segs,ask:esc(e.title),lec:strip(e.model)||e.code,title:e.title,open:false});if(PAPER&&e.code)return writePaper(e,done,next);$('#stage').className='stage even';X.side='left';
   $('#left').innerHTML=`<div class="txt"><p>${e.html||esc(e.prompt)}</p>${e.pre||''}${e.fig?asFig(e.fig).draw({}):''}</div>`;const id='d:'+e.id;
   $('#right').innerHTML=`<textarea id="ans" class="${e.code?'mono':''}" spellcheck="false" aria-label="Your answer" placeholder="${e.code?'Write the code here, or on paper':'Write here, or on paper'}"></textarea>`;const a=$('#ans');a.value=S.drills[id]||'';a.oninput=()=>{S.drills[id]=a.value;save()};if(PAPER){a.value='';a.hidden=true}
-  say(e.hint?esc(e.hint):'Write first, then compare.',true);
-  go('Compare',()=>{X.open=true;if(e.code)$('#stage').className='stage model';const mine=a.value;delete S.drills[id];
+  say(e.hint?esc(e.hint):PAPER?'Write it on paper, then check.':'Write first, then compare.',true);
+  go(PAPER&&!e.code?'Check':'Compare',()=>{X.open=true;if(e.code)$('#stage').className='stage model';const mine=a.value;delete S.drills[id];
     if(e.code&&mine.trim()){const miss=lineDiff(e.code,mine),n=e.code.split('\n').filter(l=>l.trim()&&!l.trim().startsWith('--')).length,hi=e.code.split('\n').map((l,k)=>miss.includes(l)?k+1:0).filter(Boolean);
       $('#left').innerHTML=`<p class="cap">Yours</p><pre class="code">${esc(mine)}</pre>`;$('#right').innerHTML=`<p class="cap">Model${miss.length?', shaded lines are missing or different in yours':''}</p>${code(e.code,{hi})}`;
       done(!miss.length);say(miss.length?`<strong>${n-miss.length} of ${n} lines match.</strong>`:'<strong class="g">✓ Every line matches.</strong>');return go('Next',next)}
